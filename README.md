@@ -7,6 +7,7 @@
 | # | 报告 | 目录 |
 |---|------|------|
 | 1 | 亚马逊桌面喷泉五点描述怎么写：拿 Best Seller 原文拆给你看 | [喷泉/市场与竞品/fountain-five-bullet-points.html](喷泉/市场与竞品/fountain-five-bullet-points.html) |
+| 2 | 桌面喷泉 Top 50 五点描述全表：标题、链接与逐条字数 | [喷泉/市场与竞品/fountain-five-bullet-top50.html](喷泉/市场与竞品/fountain-five-bullet-top50.html) |
 
 ## 在线看
 
