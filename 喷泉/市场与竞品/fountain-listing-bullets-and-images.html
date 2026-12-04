@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五点 + 附图 Listing 全案：桌面喷泉 Bullet Points 与附图视觉</title>
+<style>
+  :root{
+    --paper:#faf7f1; --card:#fffdf9; --ink:#2b2620; --muted:#6f675c;
+    --line:#e5ddd0; --accent:#0f766e; --accent-soft:#e6f2f0; --warn:#b45309;
+    --warn-soft:#fdf3e3; --bad:#b91c1c; --bad-soft:#fdecec; --good:#15803d; --good-soft:#e9f7ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+  header{margin-bottom:28px}
+  .eyebrow{font-size:13px;color:var(--muted);letter-spacing:.08em}
+  h1{font-size:30px;line-height:1.35;margin:10px 0 12px;font-family:Georgia,"Songti SC",serif}
+  .meta{font-size:14px;color:var(--muted)}
+  .meta a{color:var(--accent)}
+  h2{font-size:22px;margin:44px 0 12px;padding-top:8px;border-top:2px solid var(--ink)}
+  h3{font-size:18px;margin:26px 0 8px}
+  p{margin:10px 0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+  .tldr{background:var(--accent-soft);border:1px solid #bfdeda}
+  .tldr h2{border-top:none;margin-top:0;padding-top:0}
+  .tldr ol{margin:8px 0 4px;padding-left:22px}
+  .tldr li{margin:6px 0}
+  .warn{background:var(--warn-soft);border:1px solid #f0d9ac}
+  .good{background:var(--good-soft);border:1px solid #bfe6c9}
+  .bad{background:var(--bad-soft);border:1px solid #f3c1c1}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;margin-right:6px;vertical-align:middle}
+  .tag.good{background:var(--good-soft);color:var(--good);border:1px solid #bfe6c9}
+  .tag.bad{background:var(--bad-soft);color:var(--bad);border:1px solid #f3c1c1}
+  .tag.warn{background:var(--warn-soft);color:var(--warn);border:1px solid #f0d9ac}
+  .tag.mut{background:#f1ede6;color:var(--muted);border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:700;background:#f4efe7}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar{height:8px;background:#eee7da;border-radius:99px;overflow:hidden;margin-top:6px;min-width:120px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .bar.over i{background:var(--bad)}
+  .bar.near i{background:var(--warn)}
+  .bullet-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .bullet-row:last-child{border-bottom:none}
+  .bullet-no{flex:0 0 28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .bullet-body{flex:1;min-width:0}
+  .bullet-head{font-weight:700}
+  .bullet-head q{quotes:"“" "”"}
+  .diag{font-size:14px;color:var(--muted);margin-top:4px}
+  .count{font-size:13px;margin-top:6px}
+  .count b{font-variant-numeric:tabular-nums}
+  .over-txt{color:var(--bad);font-weight:700}
+  .ok-txt{color:var(--good);font-weight:700}
+  figure{margin:16px 0}
+  figure img{width:100%;max-width:420px;display:block;border:1px solid var(--line);border-radius:10px;margin:0 auto}
+  figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+  details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:14px 0;padding:4px 18px}
+  details summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0}
+  details summary::-webkit-details-marker{color:var(--accent)}
+  .prodline{font-size:14px;color:var(--muted);margin:6px 0 4px}
+  .prodline a{color:var(--accent)}
+  textarea{width:100%;min-height:64px;padding:10px 12px;font-size:15px;line-height:1.6;
+    border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);resize:vertical;font-family:inherit}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .counter-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .counter-item label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+  .counter-item .count{margin-top:6px}
+  .btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;
+    border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;margin:6px 8px 6px 0}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn:hover{opacity:.88}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+  .check:last-child{border-bottom:none}
+  .check input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
+  .progress{height:10px;background:#eee7da;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+  .progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+  .small{font-size:13px;color:var(--muted)}
+  .src li{margin:6px 0;font-size:14px}
+  .kbd{font-family:ui-monospace,Menlo,monospace;background:#f1ede6;border:1px solid var(--line);
+    border-radius:5px;padding:1px 7px;font-size:13px}
+  code{font-family:ui-monospace,Menlo,monospace;background:#f1ede6;border-radius:5px;padding:1px 6px;font-size:14px}
+  @media (max-width:600px){h1{font-size:24px}h2{font-size:20px}.wrap{padding:20px 14px 60px}}
+
+
+  :root{--paper:#faf7f1; --card:#fffdf9; --ink:#2b2620; --muted:#6f675c;
+    --line:#e5ddd0; --accent:#0f766e; --accent-soft:#e6f2f0; --warn:#b45309;
+    --warn-soft:#fdf3e3; --bad:#b91c1c; --bad-soft:#fdecec; --good:#15803d; --good-soft:#e9f7ee;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+  header{margin-bottom:28px}
+  .eyebrow{font-size:13px;color:var(--muted);letter-spacing:.08em}
+  h1{font-size:30px;line-height:1.35;margin:10px 0 12px;font-family:Georgia,"Songti SC",serif}
+  .meta{font-size:14px;color:var(--muted)}
+  .meta a{color:var(--accent)}
+  h2{font-size:22px;margin:44px 0 12px;padding-top:8px;border-top:2px solid var(--ink)}
+  h3{font-size:18px;margin:26px 0 8px}
+  p{margin:10px 0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .stat b{font-size:28px;display:block}
+  .stat span{font-size:13px;color:var(--muted)}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;margin-right:6px;vertical-align:middle}
+  .tag.good{background:var(--good-soft);color:var(--good);border:1px solid #bfe6c9}
+  .tag.bad{background:var(--bad-soft);color:var(--bad);border:1px solid #f3c1c1}
+  .tag.warn{background:var(--warn-soft);color:var(--warn);border:1px solid #f0d9ac}
+  .tag.mut{background:#f1ede6;color:var(--muted);border:1px solid var(--line)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}
+  .toolbar input{flex:1;min-width:180px;padding:9px 12px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  .btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;
+    border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.active{background:var(--ink);border-color:var(--ink)}
+  details.prod{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0;padding:4px 18px}
+  details.prod summary{cursor:pointer;font-weight:700;font-size:16px;padding:12px 0;list-style:none}
+  details.prod summary::-webkit-details-marker{display:none}
+  details.prod summary::before{content:"▸ ";color:var(--accent)}
+  details.prod[open ] summary::before{content:"▾ ";color:var(--accent)}
+  .rank{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;font-size:14px;margin-right:4px}
+  .prodline{font-size:14px;color:var(--muted);margin:6px 0 4px}
+  figure{margin:12px 0}
+  figure img{width:100%;max-width:300px;display:block;border:1px solid var(--line);border-radius:10px}
+  .bullet-row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .bullet-row:last-child{border-bottom:none}
+  .bullet-no{flex:0 0 28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .bullet-body{flex:1;min-width:0}
+  .bullet-head{font-weight:700}
+  .bullet-head q{quotes:"“" "”"}
+  .diag{font-size:14px;color:var(--muted);margin-top:4px}
+  .count{font-size:13px;margin-top:6px}
+  .count b{font-variant-numeric:tabular-nums}
+  .over-txt{color:var(--bad);font-weight:700}
+  .bar{height:8px;background:#eee7da;border-radius:99px;overflow:hidden;margin-top:6px;min-width:120px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .bar.over i{background:var(--bad)}
+  .bar.near i{background:var(--warn)}
+  .small{font-size:13px;color:var(--muted)}
+  .kbd{font-family:ui-monospace,Menlo,monospace;background:#f1ede6;border:1px solid var(--line);
+    border-radius:5px;padding:1px 7px;font-size:13px}
+  .src li{margin:6px 0;font-size:14px}
+  @media (max-width:600px){h1{font-size:24px}h2{font-size:20px}.wrap{padding:20px 14px 60px}.stats{grid-template-columns:repeat(2,1fr)}}
+
+
+  :root{--paper:#faf7f1; --card:#fffdf9; --ink:#2b2620; --muted:#6f675c;
+    --line:#e5ddd0; --accent:#0f766e; --accent-soft:#e6f2f0; --warn:#b45309;
+    --warn-soft:#fdf3e3; --bad:#b91c1c; --bad-soft:#fdecec; --good:#15803d; --good-soft:#e9f7ee;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+  header{margin-bottom:28px}
+  .eyebrow{font-size:13px;color:var(--muted);letter-spacing:.08em}
+  h1{font-size:30px;line-height:1.35;margin:10px 0 12px;font-family:Georgia,"Songti SC",serif}
+  .meta{font-size:14px;color:var(--muted)}
+  .meta a{color:var(--accent)}
+  h2{font-size:22px;margin:44px 0 12px;padding-top:8px;border-top:2px solid var(--ink)}
+  h3{font-size:18px;margin:26px 0 8px}
+  p{margin:10px 0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+  .warn{background:var(--warn-soft);border:1px solid #f0d9ac}
+  .good{background:var(--good-soft);border:1px solid #bfe6c9}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:700;background:#f4efe7}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;margin-right:6px;vertical-align:middle}
+  .tag.good{background:var(--good-soft);color:var(--good);border:1px solid #bfe6c9}
+  .tag.warn{background:var(--warn-soft);color:var(--warn);border:1px solid #f0d9ac}
+  .tag.bad{background:var(--bad-soft);color:var(--bad);border:1px solid #f3c1c1}
+  .tag.mut{background:#f1ede6;color:var(--muted);border:1px solid var(--line)}
+  .imggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .imgcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .imgcard .no{font-size:13px;color:var(--muted)}
+  .imgcard h3{margin:4px 0 6px;font-size:17px}
+  .imgcard p{margin:4px 0;font-size:14px}
+  .imgcard .q{font-size:13px;color:var(--accent);font-weight:700}
+  pre{background:#241f1a;color:#f3ede3;border-radius:10px;padding:16px 18px;overflow-x:auto;
+    font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-wrap:break-word}
+  code{font-family:ui-monospace,Menlo,monospace;background:#f1ede6;border-radius:5px;padding:1px 6px;font-size:14px}
+  pre code{background:none;padding:0}
+  .btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;
+    border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;margin:6px 8px 6px 0}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn:hover{opacity:.88}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+  .check:last-child{border-bottom:none}
+  .check input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
+  .progress{height:10px;background:#eee7da;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+  .progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+  .small{font-size:13px;color:var(--muted)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .src li{margin:6px 0;font-size:14px}
+  ol.tight li, ul.tight li{margin:6px 0}
+  @media (max-width:600px){h1{font-size:24px}h2{font-size:20px}.wrap{padding:20px 14px 60px}.imggrid,.cols{grid-template-columns:1fr}}
+
+.part-title{font-family:Georgia,"Songti SC",serif;font-size:26px;margin:44px 0 12px;padding-top:8px;border-top:3px solid var(--ink)}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.partnav a{border:1px solid var(--accent);border-radius:8px;padding:8px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Amazon 桌面喷泉 · Listing 全案</div>
+  <h1>五点 + 附图 Listing 全案</h1>
+  <p class="meta">一页讲完一个 Listing 的两半：五点描述怎么写、Top 50 的 5 条长什么样、附图按什么规范做，以及两边怎么对上。分册单页见文末附录。<br>
+  榜单口径：2026-11-23 Top 100 快照前 50 名 · 五点调研 2026-12-03，补查 2026-12-04（162/250 条）· 附图 Spec V1.1（2026-12-04 整理）</p>
+  <nav class="partnav">
+    <a href="#part-bullets">一、五点怎么写</a>
+    <a href="#part-top50">二、Top 50 全表</a>
+    <a href="#part-mapping">三、五点 × 附图</a>
+    <a href="#part-images">四、附图 Spec</a>
+  </nav>
+</header>
+
+<section id="part-bullets">
+
+
+<header>
+  <div class="eyebrow">Amazon 桌面喷泉 · Listing 研究</div>
+  <h2 class="part-title">五点描述怎么写：拿 Best Seller 原文拆给你看</h2>
+  <p class="meta">榜单：亚马逊美国站桌面喷泉 Best Sellers（你发的榜单链接，节点 3735981）· 本地快照 Top 60（2026-11-14）· 规则复核 2026-12-03<br>
+  结论先说：<strong>五点不是标题，是商品页 “About this item” 下面的 5 条</strong>。每条 11–254 个字符，至少写 3 条，写满 5 条。手机上只展开前两条，所以第 1、2 条决定了大部分人会不会继续往下看。</p>
+</header>
+
+<section class="card tldr">
+  <h2>30 秒先看答案</h2>
+  <ol>
+    <li><strong>每条一个想法。</strong>一条里塞 5 个卖点，买家一个都记不住，亚马逊也可能以“重复/难读”为由改掉它。</li>
+    <li><strong>格式是“标题头 + 冒号 + 短句”，不要句末标点。</strong>例如 <q>Quiet submersible pump: the built-in pump circulates water with a low hum</q>。</li>
+    <li><strong>字数卡在 200 以内最稳。</strong>官方上限是 255 个字符（每条多于 10、少于 255），但不同类目收得更紧，200 以内到哪都放得下。</li>
+    <li><strong>5 条分工固定：</strong>购买理由 → 材质与尺寸 → 使用场景 → 安装与护理 → 盒内清单。</li>
+    <li><strong>别抄第 1 名的老写法。</strong>HoMedics 那 5 条每条 450 字以上，是 2024 年新规之前的写法，现在照抄有被下掉或被 AI 改写的风险。第 2 名 Alpine 才是能抄的范本。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>一、先搞清位置和规矩</h2>
+  <p>五点描述（Bullet Points，也叫 Key Product Features）长在商品详情页的 <strong>“About this item”</strong> 下面，标题和主图之后、A+ 之前。买家不翻 A+ 也会看到它；亚马逊的搜索也会索引它的文字。所以它同时干两件事：<strong>让人看懂，和让亚马逊搜到</strong>。</p>
+  <h3>硬规矩（2024 年 8 月 15 日生效，至今有效）</h3>
+  <table>
+    <tr><th>项目</th><th>要求</th></tr>
+    <tr><td>条数</td><td>至少 3 条；卖家最多 5 条（供应商最多 10 条）</td></tr>
+    <tr><td>每条长度</td><td>多于 10、少于 255 个字符；不同类目、不同模板上限可能不同，写到 200 以内最稳</td></tr>
+    <tr><td>格式</td><td>大写字母开头；写句子片段，<strong>不要句末标点</strong>；条内多个短语用分号隔开；短标题头 + 冒号开头</td></tr>
+    <tr><td>数字写法</td><td>1–9 写成英文单词（型号、尺寸、技术参数除外）；数字和单位之间空一格，如 60 ml、8.5 in</td></tr>
+    <tr><td>禁用的东西</td><td>Emoji 和 ™ ® © € £ ¥ 等特殊符号；N/A、TBD、copy pending 这类占位词；ASIN、链接、公司信息、联系方式；退款和保证类承诺（如 full refund）；eco-friendly、anti-bacterial、made from bamboo 这类受限宣称</td></tr>
+    <tr><td>其他</td><td>每条都要讲新信息，不要重复标题和别的条；不要和竞品品牌比较；不同颜色/尺寸的变体之间结构保持一致</td></tr>
+  </table>
+  <p>违规的后果不是警告一下而已：亚马逊会直接删掉或改写不合规的条目，而且会用生成式 AI 帮你“优化”——改完先给你看，14 天内可以改回去，但没人盯着就按它的版本上了。</p>
+  <div class="card warn">
+    <strong>2026 年的新变化：标题变短了，五点更重要了。</strong>
+    2026 年 7 月 27 日起，除媒体类外所有商品标题不得超过 <strong>75 个字符</strong>（含空格），超长的标题会被亚马逊的 AI 逐步改短；同时新增了 125 个字符的 Item Highlights 栏位。以前塞在标题里的卖点、材质、场景，现在只能去 Item Highlights 和五点里讲。分工建议：标题只留品牌 + 产品 + 最核心的一个差异点；其余全部交给五点。
+  </div>
+</section>
+
+<section>
+  <h2>二、5 条的标准分工</h2>
+  <p>没有唯一的正确顺序，但下面这套最符合买家的提问顺序：先问“买它干嘛”，再问“多大、什么做的”，再问“放哪用”，最后问“到手有什么”。</p>
+  <table>
+    <tr><th>第几条</th><th>负责回答</th><th>写什么</th><th>喷泉的例子</th></tr>
+    <tr><td class="num">1</td><td>买它的理由</td><td>最核心的利益 + 实现它的功能</td><td>流水声助眠、减压，放在办公桌上</td></tr>
+    <tr><td class="num">2</td><td>合不合用</td><td>尺寸、容量、放哪、什么材质</td><td>11 英寸高、9×9 英寸底座、树脂仿石</td></tr>
+    <tr><td class="num">3</td><td>有什么不一样</td><td>差异点：灯光、烛台、旋转球、静音泵</td><td>3 个烛台、7 色 LED、低于 50 分贝的静音泵</td></tr>
+    <tr><td class="num">4</td><td>好不好伺候</td><td>安装、清洁、耗材、保修</td><td>插电即用、加水到刻度线、2 年厂家支持</td></tr>
+    <tr><td class="num">5</td><td>到手有什么</td><td>盒内清单，一件不漏</td><td>喷泉本体、鹅卵石、水泵、电源线、说明书</td></tr>
+  </table>
+  <p class="small">第 1、2 条最重要：手机上五点默认是折叠的，很多人只看前两条就决定点不点“加入购物车”。第 5 条看着最无聊，但最能防差评——买家以为缺了配件给一星，十有八九是第 5 条没写清。</p>
+</section>
+
+<section>
+  <h2>三、实拆：榜单第 1、2、7 名的 5 条</h2>
+  <p>下面三款都来自你发的 Best Sellers 榜单。原文只引用每条的标题头（短语），每条写了什么用一句话概括，字数是逐条数过的实数。完整原文请点每款下面的商品链接，在你自己的浏览器里看——亚马逊不让 Muse 直接打开，本页不贴全文。</p>
+
+  <details open>
+    <summary>第 1 名 HoMedics：老写法，别抄 <span class="tag bad">超长</span> <span class="tag warn">大小写混乱</span></summary>
+    <figure>
+      <img src="images/fountain-five-bullet-homedics.jpg" alt="HoMedics EnviraScape Silver Springs 三层桌面喷泉主图">
+      <figcaption>HoMedics EnviraScape Silver Springs · 主图（本地快照）</figcaption>
+    </figure>
+    <p class="prodline">ASIN <span class="kbd">B000QTUJXS</span> · $24.00 · 4.1 分 · 44,445 条评论 · 榜单第 1 名<br>
+    <a href="https://www.amazon.com/dp/B000QTUJXS" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://lovemagzine.com/p/homedics-tabletop-water-fountain-home-decor-soothing-sound-machine-automatic-pump-deep-basin-natural-river-rocks-indoor-zen-relaxation-for-office-living-room-or-bedroom-8-25-tal/" target="_blank" rel="noopener">镜像页（可读全文）→</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body">
+      <div class="bullet-head"><q>Decorative Tabletop Fountain</q></div>
+      <div class="diag">讲三层流水、天然石、大水盆，流水声像平静的泉水。意思没问题，但一句话里塞了“放哪 + 三层 + 石头 + 大盆 + 水声”五个点。</div>
+      <div class="count"><b class="over-txt">475 字符</b>，超上限 220 字符 <span class="bar over"><i style="width:100%"></i></span></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body">
+      <div class="bullet-head"><q>Convenient Automatic Pump &amp; On/Off Switch</q></div>
+      <div class="diag">静音潜水泵、加水到刻度线、防藻、开关、插电——一条讲了五件事。买家扫一眼只能抓住“有开关”这一个。</div>
+      <div class="count"><b class="over-txt">484 字符</b>，超上限 229 字符 <span class="bar over"><i style="width:100%"></i></span></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body">
+      <div class="bullet-head"><q>Innovative Artistic Design</q></div>
+      <div class="diag">亚洲风三层叶片、深盆、灯光反射、鹅卵石随便摆。大小写忽大忽小（Water、Sounds、Home 随机大写），这是 2024 年前常见的写法，现在不合规。</div>
+      <div class="count"><b class="over-txt">450 字符</b>，超上限 195 字符 <span class="bar over"><i style="width:100%"></i></span></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body">
+      <div class="bullet-head"><q>De-Stress After A Hard Day</q></div>
+      <div class="diag">睡前听、放婴儿房当夜灯、冥想、瑜伽、放工位——场景堆了五个，哪个都没讲透。场景应该拆到第 1 条和第 3 条里各讲一个。</div>
+      <div class="count"><b class="over-txt">473 字符</b>，超上限 218 字符 <span class="bar over"><i style="width:100%"></i></span></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body">
+      <div class="bullet-head"><q>What’s Included with Your Purchase</q></div>
+      <div class="diag">盒内清单这条写得最规矩：本体、鹅卵石、3 层叶片、电源线、水泵、底座、说明书。这是全篇唯一可以直接抄结构的一条。</div>
+      <div class="count"><b>231 字符</b>，在上限内 <span class="bar"><i style="width:91%"></i></span></div>
+    </div></div>
+    <p><strong>诊断：</strong>5 条合计 <strong>2,113 字符</strong>，而 5 条的上限合计是 1,275 字符。它能排第 1 不是因为文案好，是因为 2007 年就上架、攒了 4.4 万条评论。老链接吃老本，新品照抄这个写法，等于在 2024 年新规下裸奔——亚马逊随时可以删掉或用 AI 改写。</p>
+  </details>
+
+  <details open>
+    <summary>第 2 名 Alpine WCT202：能抄的范本 <span class="tag good">合规</span> <span class="tag good">每条一个想法</span></summary>
+    <figure>
+      <img src="images/fountain-five-bullet-alpine.jpg" alt="Alpine WCT202 三层烛台桌面喷泉主图">
+      <figcaption>Alpine Corporation WCT202 · 主图（本地快照）</figcaption>
+    </figure>
+    <p class="prodline">ASIN <span class="kbd">B002YKMPQ6</span> · $29.99 · 4.2 分 · 11,064 条评论 · 榜单第 2 名<br>
+    <a href="https://www.amazon.com/dp/B002YKMPQ6" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://homewell-being.com/product/alpine-corporation-wct202-indoor-water-fountain" target="_blank" rel="noopener">镜像页（可读全文）→</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body">
+      <div class="bullet-head"><q>Relaxing Waterfall Feature</q></div>
+      <div class="diag">只讲一件事：三层缓流的水声能放松、减压。对应分工第 1 条“购买理由”。</div>
+      <div class="count"><b class="ok-txt">249 字符</b>，在上限内 <span class="bar near"><i style="width:98%"></i></span></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body">
+      <div class="bullet-head"><q>Built-in Tealight Holders</q></div>
+      <div class="diag">只讲差异点：内置 3 个烛台，烛光加水声。竞品没有的东西，单独占一条。对应分工第 3 条。</div>
+      <div class="count"><b class="ok-txt">244 字符</b>，在上限内 <span class="bar near"><i style="width:96%"></i></span></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body">
+      <div class="bullet-head"><q>Compact Tabletop Size</q></div>
+      <div class="diag">只给尺寸：9×9×11 英寸，放桌面、架子、书桌都不占地方。对应分工第 2 条，防退货就靠这一条。</div>
+      <div class="count"><b class="ok-txt">248 字符</b>，在上限内 <span class="bar near"><i style="width:97%"></i></span></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body">
+      <div class="bullet-head"><q>Stylish Decor Accent</q></div>
+      <div class="diag">棕色仿石外观，配乡村、现代、传统三种装修。只讲外观适配，不掺别的。</div>
+      <div class="count"><b class="ok-txt">250 字符</b>，在上限内 <span class="bar near"><i style="width:98%"></i></span></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body">
+      <div class="bullet-head"><q>Dependable Quality &amp; Support</q></div>
+      <div class="diag">耐用材质、可靠水泵、2 年厂家支持。信任收尾，不承诺退款，只讲保修事实。</div>
+      <div class="count"><b class="ok-txt">237 字符</b>，在上限内 <span class="bar near"><i style="width:93%"></i></span></div>
+    </div></div>
+    <p><strong>诊断：</strong>5 条合计 <strong>1,228 字符</strong>，每条 237–250 字符，刚好卡在上限底下——合规文案就是长这样，每条都顶格写满，但不超线。注意它的标题头是正常大小写（不是全大写），每条结尾没有句号。同一款的老版本用的是全大写短标题头（<q>Indoor Zen Fountain</q>、<q>Romantic Lighting</q> 这类），那是旧写法，现在不要学。</p>
+    <p class="small">口径说明：上面这版 5 条引自 Alpine 的加拿大站镜像（与美站同款同 ASIN），美站实时页因亚马逊拒绝 AI 访问而未能当场核对。标题头和字数已逐条核过，内容大意与多个镜像一致。</p>
+  </details>
+
+  <details>
+    <summary>第 7 名 Mindsight Calming Cloud：反面教材 <span class="tag bad">Emoji 开头</span> <span class="tag warn">功效宣称</span></summary>
+    <p class="prodline">ASIN <span class="kbd">B0FPPK9YDY</span> · $49.95 · 4.2 分 · 165 条评论 · 榜单第 7 名<br>
+    <a href="https://www.amazon.com/dp/B0FPPK9YDY" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p>这款卖的是“云朵 + 小雨声”的概念，本身有差异化，但 5 条的写法踩了两条线：</p>
+    <ul>
+      <li><strong>每条开头都带一个雨云表情符号</strong>（<code>🌧️</code>）。2024 年新规明确禁 emoji，带表情的条目会被删或被 AI 改掉——这款能留着，是因为评论少、还没被扫到，不是合规。</li>
+      <li><strong>功效宣称没有依据。</strong>有一条大意是“研究发现平和的环境能提高专注力、创造力，减少焦虑、改善睡眠”。专注、焦虑、睡眠都属于健康类宣称，拿不出证据就不要写进五点，放到 A+ 里讲故事都比这安全。</li>
+      <li><strong>数字前后不一，别直接抄。</strong>不同来源对它的自动关机说法不一样，有的写 8 小时，有的写 3 小时。抄之前先以你自己产品的说明书为准，不要抄竞品的数字。</li>
+    </ul>
+    <p>它值得学的是差异点本身：静音泵（低于 50 分贝）、7 色云朵灯 + 5 档亮度、防溅水睡莲垫、到手即用不用组装——每个差异点单独成条的思路是对的，只是表达方式违规。</p>
+  </details>
+</section>
+
+<section>
+  <h2>四、同一个产品，新旧写法差多少</h2>
+  <p>HoMedics 第 1 名那个产品，后来在别的渠道出现了一个短版改写（沃尔玛镜像）。同一个产品、同一套信息，改法值得拆开看：</p>
+  <table>
+    <tr><th></th><th>老版（亚马逊原版）</th><th>短版改写</th></tr>
+    <tr><td>第 1 条</td><td class="num">475 字符</td><td class="num">186 字符</td></tr>
+    <tr><td>第 2 条</td><td class="num">484 字符</td><td class="num">201 字符</td></tr>
+    <tr><td>第 3 条</td><td class="num">450 字符</td><td class="num">181 字符</td></tr>
+    <tr><td>第 4 条</td><td class="num">473 字符</td><td class="num">195 字符</td></tr>
+    <tr><td>第 5 条</td><td class="num">231 字符</td><td class="num">202 字符</td></tr>
+    <tr><td><strong>合计</strong></td><td class="num"><strong>2,113 字符</strong></td><td class="num"><strong>965 字符</strong></td></tr>
+  </table>
+  <p>字数砍了一半以上，信息没少。改写只做了四件事：</p>
+  <ol>
+    <li><strong>删重复。</strong>“soothing”这个词老版每条都出现，短版每条只留一次。</li>
+    <li><strong>删大小写装饰。</strong>Water、Sounds、Home 这种随机大写全部改回正常大小写。</li>
+    <li><strong>一条只留一个想法。</strong>第 2 条原来塞了泵、防藻、开关、插电四件事，短版只留“安静的内置泵 + 插电开、拨开关关”。</li>
+    <li><strong>场景给例子，不给清单。</strong>第 4 条原来列了睡前、婴儿房、冥想、瑜伽、工位五个场景，短版只留“睡前、冥想、瑜伽、婴儿房夜灯”四个短语，用分号隔开，一句话带过。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>五、直接套用的模板：桌面喷泉 5 条</h2>
+  <p>下面 5 条是我按 Alpine 的结构新写的通用模板，对应一款树脂仿石三层桌面喷泉。直接改里面的尺寸、层数、灯光、配件就能用。每条都控制在 200 字符以内，点“复制”就能粘到 Seller Central，点“填入计数器”可以在下面接着改。</p>
+
+  <div class="card">
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body">
+      <div class="bullet-head">Relaxing water sounds: three tiers cascade in a soft, steady flow that masks background noise; set it on a desk or nightstand for focus, reading, or winding down</div>
+      <div class="diag">分工第 1 条：购买理由。先给利益（流水声盖住环境噪音），再给场景（书桌、床头柜、专注、阅读、睡前）。</div>
+      <div class="count"><b>161 字符</b> · 在上限内 <button class="btn ghost" data-copy="t1">复制</button></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body">
+      <div class="bullet-head">Compact tabletop size: measures 8.5 in wide, 7 in deep, and 11 in tall; fits a desk, shelf, or nightstand without crowding the surface</div>
+      <div class="diag">分工第 2 条：尺寸。三个尺寸一次给全，顺手讲一句“不占地方”。注意数字和单位之间有空格（8.5 in，不是 8.5in）。</div>
+      <div class="count"><b>134 字符</b> · 在上限内 <button class="btn ghost" data-copy="t2">复制</button></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body">
+      <div class="bullet-head">Quiet submersible pump: the built-in pump circulates water with a low hum; plug it in, add water to the fill line, and flip the switch to start</div>
+      <div class="diag">分工第 4 条：安装。只讲三步：插电、加水到刻度线、拨开关。买家最怕“装起来麻烦”，三步能讲清就不要讲五步。</div>
+      <div class="count"><b>143 字符</b> · 在上限内 <button class="btn ghost" data-copy="t3">复制</button></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body">
+      <div class="bullet-head">Durable resin build: molded polyresin with a stone-like finish and natural river rocks; wipe the basin clean with a soft cloth and fresh water</div>
+      <div class="diag">分工第 2 条：材质。只讲事实（树脂、仿石、鹅卵石），不写 premium、high quality 这种空词；顺手给一句清洁方法。</div>
+      <div class="count"><b>142 字符</b> · 在上限内 <button class="btn ghost" data-copy="t4">复制</button></div>
+    </div></div>
+    <div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body">
+      <div class="bullet-head">What is in the box: one three-tier tabletop fountain, one set of river rocks, one submersible pump, one power adapter, and one quick-start guide</div>
+      <div class="diag">分工第 5 条：盒内清单。按实际包装逐项列，数字 1–9 写成单词（one、three）。发货前跟仓库核对一遍，少一件就是一个一星差评。</div>
+      <div class="count"><b>144 字符</b> · 在上限内 <button class="btn ghost" data-copy="t5">复制</button></div>
+    </div></div>
+    <p>5 条合计 <strong>724 字符</strong>。同样的信息，HoMedics 老版用了 2,113 字符，Alpine 用了 1,228 字符。</p>
+    <button class="btn" id="fillTemplate">把 5 条填入下面的计数器</button>
+  </div>
+</section>
+
+<section>
+  <h2>六、计数器：粘贴你的 5 条，逐条验字数</h2>
+  <p>在浏览器里打开本页使用（文件预览里脚本可能不运行）。规则：每条多于 10、少于 255 个字符；稳妥起见按 200 字符画线，超过 200 显示提醒，超过 254 显示超标。</p>
+  <div class="counter-grid" id="counterGrid">
+    <div class="counter-item"><label for="b1">第 1 条：购买理由</label><textarea id="b1" placeholder="粘贴第 1 条…"></textarea><div class="count"><span id="c1">0 字符</span></div></div>
+    <div class="counter-item"><label for="b2">第 2 条：材质与尺寸</label><textarea id="b2" placeholder="粘贴第 2 条…"></textarea><div class="count"><span id="c2">0 字符</span></div></div>
+    <div class="counter-item"><label for="b3">第 3 条：差异点 / 场景</label><textarea id="b3" placeholder="粘贴第 3 条…"></textarea><div class="count"><span id="c3">0 字符</span></div></div>
+    <div class="counter-item"><label for="b4">第 4 条：安装与护理</label><textarea id="b4" placeholder="粘贴第 4 条…"></textarea><div class="count"><span id="c4">0 字符</span></div></div>
+    <div class="counter-item"><label for="b5">第 5 条：盒内清单</label><textarea id="b5" placeholder="粘贴第 5 条…"></textarea><div class="count"><span id="c5">0 字符</span></div></div>
+  </div>
+  <p style="margin-top:14px"><strong id="totalLine">合计 0 字符 · 0 / 5 条合格</strong></p>
+  <button class="btn ghost" id="clearAll">清空</button>
+</section>
+
+<section>
+  <h2>七、发布前自查清单</h2>
+  <div class="progress"><i id="checkBar"></i></div>
+  <p class="small" id="checkText">0 / 9 项已确认</p>
+  <div id="checklist">
+    <label class="check"><input type="checkbox" class="chk"><span>写了 3–5 条，5 条写满，没有空着的栏位</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>每条 11–254 个字符，最好每条不超过 200 字符</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>每条都是“短标题头 + 冒号 + 短句”，没有句末标点</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>没有 emoji、™ ® © 等特殊符号，没有 N/A、TBD 这类占位词</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>没有退款、保证类承诺，没有 eco-friendly、anti-bacterial 这类受限宣称</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>每条讲一件新事，没有重复标题和其他条的内容，没有关键词堆砌</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>数字写法对了：1–9 写成单词，数字和单位之间有空格</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>第 5 条盒内清单跟实际包装逐项核对过</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>不同颜色 / 尺寸的变体之间结构一致，只改真正不同的地方</span></label>
+  </div>
+</section>
+
+<section>
+  <h2>八、来源、口径与没核实到的部分</h2>
+  <ul class="src">
+    <li><strong>榜单数据：</strong>本地 Top 60 快照（2026-11-14），含 ASIN、价格、评分、评论数。本文引用的三款排名、价格、评分均出自这份快照，不是实时数据。</li>
+    <li><strong>HoMedics 5 条：</strong>字数和标题头来自本地保存的亚马逊商品页原文（ASIN B000QTUJXS），与公开镜像页逐条核对一致。</li>
+    <li><strong>Alpine 5 条：</strong>字数和标题头来自加拿大站同款镜像（同 ASIN B002YKMPQ6）及多个产品镜像页；美站实时页未能当场核对（见下）。</li>
+    <li><strong>Mindsight 5 条：</strong>内容大意来自公开的产品评测汇总；自动关机时长在不同来源说法不一（3 小时 / 8 小时），未核实，不建议引用。</li>
+    <li><strong>规则来源：</strong><a href="https://www.skuvion.com/how-to-write-amazon-bullet-points" target="_blank" rel="noopener">SKUvion：How to Write Amazon Bullet Points</a>（2026-11-14 更新）；<a href="https://www.tool4seller.com/blog/updated_bullet_point_requirements_0815.html" target="_blank" rel="noopener">Tool4Seller：Amazon Bullet Point Requirements</a>（2026-08-18 复核）。原始依据是亚马逊 Seller Central 的 Product bullet point requirements（2024-08-15 生效）及 2026-07-27 标题新规公告，上线前请以 Seller Central 内你类目的实际要求为准。</li>
+    <li><strong>没核实到的部分：</strong>2026-12-03 当天，亚马逊直连返回 403，电脑浏览器打开商品页显示 “Access restricted”，明确拒绝 AI 代理访问。BBabe（B0GYF1D9JW，榜单第 5 名）的实时 5 条因此没有读到，本页没有引用它。如果你要补这一款，在你自己的浏览器里打开 <a href="https://www.amazon.com/dp/B0GYF1D9JW" target="_blank" rel="noopener">B0GYF1D9JW</a> 看一眼就行。</li>
+    <li><strong>引用口径：</strong>本页只引用各条的标题头短语，完整原文请点商品链接或镜像页查看。</li>
+  </ul>
+  <p class="small">相关研究：<a href="https://jesspinkmam.github.io/Amazon_Master/" target="_blank" rel="noopener">Amazon_Master 研究库首页</a> · 桌面喷泉 Top 100 视频库与站外选品页见库内“喷泉 / 市场与竞品” · Top 50 五点全表：<a href="fountain-five-bullet-top50.html">fountain-five-bullet-top50.html</a>。</p>
+</section>
+
+</section>
+
+<section id="part-top50">
+
+
+<header>
+  <div class="eyebrow">Amazon 桌面喷泉 · Listing 研究</div>
+  <h2 class="part-title">Top 50 五点描述全表：标题、链接与逐条字数</h2>
+  <p class="meta">榜单口径：亚马逊美国站桌面喷泉 Best Sellers，2026-11-23 Top 100 快照的前 50 名 · 五点调研 2026-12-03<br>
+  写法指南见姊妹篇：<a href="fountain-five-bullet-points.html">五点描述怎么写：拿 Best Seller 原文拆给你看 →</a></p>
+</header>
+
+<section class="card">
+  <h2 style="border-top:none;margin-top:0;padding-top:0">先看总数</h2>
+  <div class="stats">
+    <div class="stat"><b>25</b><span>款 5 条齐全</span></div>
+    <div class="stat"><b>13</b><span>款只找到一部分</span></div>
+    <div class="stat"><b>17</b><span>款没找到原文</span></div>
+    <div class="stat"><b>162/250</b><span>条已记录</span></div>
+  </div>
+  <p>50 款里一共找回 <strong>162 条</strong>五点原文（按标题头 + 一句话概括 + 字数记录，全文请点商品链接自己看）。其中 <strong>27 条超过 254 字符上限</strong>，集中在老链接和工厂白牌款；新一点的牌子（Kalona、Haobos、MSEONWXI）大多能做到每条 200 字符以内。最常见的毛病就三个：一条塞好几个卖点、大小写乱用、功效宣称没依据。</p>
+  <p class="small">“没找到”不是没有五点，是亚马逊不让直接读、镜像站也没收录这款。17 款里有 6 款集中在 31–40 名这个区间，都是小牌子和白牌。</p>
+</section>
+
+<section>
+  <h2>怎么用这张表</h2>
+  <p>点一款展开，看它的 5 条：每条只有标题头是原文引用，下面一句话是这条讲了什么，字数是逐条数过的实数，标签是合规判断。想抄结构就看“5 条齐全”里字数 200 以内的款；想避坑就看“超长”和“受限宣称”标出来的条。</p>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜品牌、ASIN 或标题关键词…">
+    <button class="btn active" data-filter="all">全部 50</button>
+    <button class="btn ghost" data-filter="found_all">5 条齐全</button>
+    <button class="btn ghost" data-filter="found_partial">部分找到</button>
+    <button class="btn ghost" data-filter="not_found">没找到</button>
+  </div>
+  <p class="small" id="shownLine">显示 50 / 50 款</p>
+
+  <details class="prod" data-status="found_all" data-search="Homedics B000QTUJXS Homedics Tabletop Water Fountain, Home Décor Soothing Sound Machine | Automatic Pump, Deep Basin &amp; Natural River Rocks. Indoor Zen Relaxation for Office, Living Room, or Bedroom, 8.25” Tall">
+    <summary><span class="rank">#1</span> Homedics <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/61vEjplUwlL._AC_SL1500_.jpg" alt="ASIN B000QTUJXS 主图"></figure>
+    <p class="prodline">Homedics Tabletop Water Fountain, Home Décor Soothing Sound Machine | Automatic Pump, Deep Basin &amp; Natural River Rocks. Indoor Zen Relaxation for Office, Living Room, or Bedroom, 8.25” Tall<br>
+    ASIN <span class="kbd">B000QTUJXS</span> · $24.00 · 4.1 分 · 44,445 条评论<br>
+    <a href="https://www.amazon.com/dp/B000QTUJXS" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://lovemagzine.com/p/homedics-tabletop-water-fountain-home-decor-soothing-sound-machine-automatic-pump-deep-basin-natural-river-rocks-indoor-zen-relaxation-for-office-living-room-or-bedroom-8-25-tal/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Decorative Tabletop Fountain</q></div><div class="diag">三层流水、天然石与大水盆，营造禅意氛围；一条塞了放哪、三层、石头、大盆、水声五个点</div><div class="count"><b class="over-txt">475 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Convenient Automatic Pump &amp; On/Off Switch</q></div><div class="diag">静音潜水泵、加水到刻度线、防藻、带开关、插电使用，一条讲了五件事</div><div class="count"><b class="over-txt">484 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Innovative Artistic Design</q></div><div class="diag">亚洲风三层叶片、深盆、灯光反射、鹅卵石可自由摆放；大小写随机大写</div><div class="count"><b class="over-txt">450 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>De-Stress After A Hard Day</q></div><div class="diag">睡前助眠、婴儿房夜灯、冥想瑜伽、工位减压，五个场景堆在一起</div><div class="count"><b class="over-txt">473 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>What&#x27;s Included with Your Purchase</q></div><div class="diag">盒内清单：本体、鹅卵石、3层叶片、电源线、水泵、底座、说明书</div><div class="count"><b>231 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:77%"></i></span></div></div></div>
+    <p class="small">备注：5 条合计 2113 字符；除第 5 条外均超 254 字符上限；大小写混乱，为 2024 年新规前写法。字数与标题头据本地保存的亚马逊商品页原文核对，与镜像页一致。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Kalona B0CXD11DH3 Kalona Tabletop Waterfall Fountain 3 Bowls with LED Light, Soothing Water Flow Sound, Zen Meditation Decor for Home and Office, Relaxation Water Fountains Indoor (23113)">
+    <summary><span class="rank">#2</span> Kalona <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81mG3f663vL._AC_SL1500_.jpg" alt="ASIN B0CXD11DH3 主图"></figure>
+    <p class="prodline">Kalona Tabletop Waterfall Fountain 3 Bowls with LED Light, Soothing Water Flow Sound, Zen Meditation Decor for Home and Office, Relaxation Water Fountains Indoor (23113)<br>
+    ASIN <span class="kbd">B0CXD11DH3</span> · $41.79 · 4.0 分 · 267 条评论<br>
+    <a href="https://www.amazon.com/dp/B0CXD11DH3" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://bestecomdeals.com/products/kalona-tabletop-waterfall-fountain-3-bowls-with-led-light-soothing-B0CXD11DH3" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Indoor fountain</q></div><div class="diag">内置循环水泵形成 9 道瀑布，水声清晰，忙碌后可冥想放松</div><div class="count"><b>248 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Natural appearance</q></div><div class="diag">外形像岩石城堡，山泉从顶部流下，潺潺水声带来自然感（镜像中标题头后为全角冒号）</div><div class="count"><b>187 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:62%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Suitable size</q></div><div class="diag">尺寸 8.27×6.5×10.43 英寸、重 2.42 磅，适用休闲、用餐、阅读等多种场合</div><div class="count"><b>144 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:48%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Durable</q></div><div class="diag">树脂材质耐候，高品质水泵持续流水，保养得当可多年使用</div><div class="count"><b>222 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:74%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Easy to use</q></div><div class="diag">加适量水、插电即可用，立刻享受流水声</div><div class="count"><b>171 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:57%"></i></span></div></div></div>
+    <p class="small">备注：5 条全文据 bestecomdeals 镜像页核对。标题头为小写句首大写格式，无句末标点。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Alpine B002YKMPQ6 Alpine Corporation WCT202 Indoor Tabletop Tiered Water Fountain Featuring 3 Candles for Desktop and Table, 11&quot;, Brown">
+    <summary><span class="rank">#3</span> Alpine <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/812jWX3HCFL._AC_SL1500_.jpg" alt="ASIN B002YKMPQ6 主图"></figure>
+    <p class="prodline">Alpine Corporation WCT202 Indoor Tabletop Tiered Water Fountain Featuring 3 Candles for Desktop and Table, 11&quot;, Brown<br>
+    ASIN <span class="kbd">B002YKMPQ6</span> · $29.99 · 4.2 分 · 11,064 条评论<br>
+    <a href="https://www.amazon.com/dp/B002YKMPQ6" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://homewell-being.com/product/alpine-corporation-wct202-indoor-water-fountain" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Relaxing Waterfall Feature</q></div><div class="diag">三层缓流营造放松氛围，适合书桌、卧室、办公室，减压助专注</div><div class="count"><b>249 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Built-in Tealight Holders</q></div><div class="diag">内置 3 个烛台，烛光配水声，适合放松、冥想或温馨夜晚</div><div class="count"><b>244 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:81%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Compact Tabletop Size</q></div><div class="diag">9×9×11 英寸，桌面、架子、书桌都放得下</div><div class="count"><b>248 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Stylish Decor Accent</q></div><div class="diag">棕色仿石分层外观，配乡村、现代、传统装修</div><div class="count"><b>250 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Dependable Quality &amp; Support</q></div><div class="diag">耐用材质与可靠水泵，2 年厂家支持</div><div class="count"><b>237 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:79%"></i></span></div></div></div>
+    <p class="small">备注：5 条合计 1228 字符，每条 237–250 字符，刚好卡在上限下；标题头为正常大小写、无句末标点。字数与标题头据加拿大站同款镜像核对，homewell-being 镜像一致。</p>
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="Tolevoit B0CX1MZNQY Tolevoit Three Bowls with Rotating Ball Flowing Tabletop Fountain Home Décor Indoor Decor Waterfall Sound Zen Mini Fountain Warm Led Light Pebbles Stone(23114)">
+    <summary><span class="rank">#4</span> Tolevoit <span class="tag warn">部分找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81oDEzOnJgL._AC_SL1500_.jpg" alt="ASIN B0CX1MZNQY 主图"></figure>
+    <p class="prodline">Tolevoit Three Bowls with Rotating Ball Flowing Tabletop Fountain Home Décor Indoor Decor Waterfall Sound Zen Mini Fountain Warm Led Light Pebbles Stone(23114)<br>
+    ASIN <span class="kbd">B0CX1MZNQY</span> · $41.99 · 4.4 分 · 161 条评论<br>
+    <a href="https://www.amazon.com/dp/B0CX1MZNQY" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://us.findthedeal.org/fountain/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Zen Decor &amp; Relaxation</q></div><div class="diag">三碗造型配舒缓水流，营造宁静装饰感，适合任何房间</div><div class="count"><b>145 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:48%"></i></span></div></div></div>
+    <p class="small">备注：FindTheDeal仅展示第1条bullet；该条与allhomegym/toddlerawesome/oneclearwinner/thesawblog所刊文字一致，FindTheDeal条目为准确标题+快照价$41.99；FindTheDeal第1条的真实性已用Kalona #2验证（248字符与已核实的亚马逊原文完全一致）。第2-5条未录：聚合站5条标题组无法确认为本ASIN的亚马逊原文（其一聚合站尺寸6.3x5.12x8.66与快照8.27x6.5x9.84冲突）。</p>
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="Mindsight B0FPPK9YDY Mindsight ‘Calming Cloud’ Tabletop Water Fountain | Quiet Pump | Splash Resistant | Zen &amp; Nature Décor | Promotes Focus, Stress Relief, Productivity, Sleep | Reminder to Pause &amp; Reset | Desk Accessory">
+    <summary><span class="rank">#5</span> Mindsight <span class="tag warn">部分找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71Mp5roQY4L._AC_SL1500_.jpg" alt="ASIN B0FPPK9YDY 主图"></figure>
+    <p class="prodline">Mindsight ‘Calming Cloud’ Tabletop Water Fountain | Quiet Pump | Splash Resistant | Zen &amp; Nature Décor | Promotes Focus, Stress Relief, Productivity, Sleep | Reminder to Pause &amp; Reset | Desk Accessory<br>
+    ASIN <span class="kbd">B0FPPK9YDY</span> · $49.95 · 4.2 分 · 165 条评论<br>
+    <a href="https://www.amazon.com/dp/B0FPPK9YDY" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://allhomegym.com/tabletop-fountains/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>An innovative indoor water fountain</q></div><div class="diag">静音泵模拟小雨声，配防溅睡莲垫与云朵 LED 灯</div><div class="count"><b>字数未核实</b> <span class="tag bad">含 emoji</span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Add calm to your home or office</q></div><div class="diag">提醒暂停与重置，可作视觉或声音冥想锚点，夜间助眠</div><div class="count"><b>字数未核实</b> <span class="tag bad">含 emoji</span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Studies find benefits of a peaceful home &amp; workspace</q></div><div class="diag">宣称可提高专注力、生产力与创造力，减少焦虑、改善睡眠；泵低于 50 分贝（无依据的功效宣称）</div><div class="count"><b>字数未核实</b> <span class="tag bad">受限宣称</span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Features</q></div><div class="diag">两种防溅垫二选一、到手即用、8 小时自动关机、7 色云灯加 5 档亮度、附赠泵滤网</div><div class="count"><b>字数未核实</b> <span class="tag bad">含 emoji</span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Warranty</q></div><div class="diag">1 年厂家质保；ABS 与 PP 塑料、仿木饰面、不锈钢支柱；可拆洗（同条还讲材质与清洁）</div><div class="count"><b>字数未核实</b> <span class="tag bad">含 emoji</span></div></div></div>
+    <p class="small">备注：5 条每条开头均带雨云 emoji，违反 2024 年新规禁 emoji 条款；第 3 条含无依据的功效宣称。字数未核实：亚马逊实时页拒绝 AI 访问，镜像页只引用了片段，未取得逐字全文。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Ferrisland B07TQMGR4G Ferrisland Tabletop LED Light Meditation Indoor Waterfall Fountain | Resin indoor desktop small rockery fountain, suitable for desktop decoration in offices, homes">
+    <summary><span class="rank">#6</span> Ferrisland <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/712WdY9xmqL._AC_SL1500_.jpg" alt="ASIN B07TQMGR4G 主图"></figure>
+    <p class="prodline">Ferrisland Tabletop LED Light Meditation Indoor Waterfall Fountain | Resin indoor desktop small rockery fountain, suitable for desktop decoration in offices, homes<br>
+    ASIN <span class="kbd">B07TQMGR4G</span> · $39.69 · 4.2 分 · 1,922 条评论<br>
+    <a href="https://www.amazon.com/dp/B07TQMGR4G" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.marknet.com/auctions/45515/lot/7299588" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Soothing Relaxation</q></div><div class="diag">迷你桌面喷泉带来舒缓放松，听瀑布水声入睡或减压</div><div class="count"><b>243 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:81%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Decorative Accent</q></div><div class="diag">心形设计、水晶旋转球与 RGB LED 灯，冷色调简约线条，现代简约风</div><div class="count"><b class="over-txt">292 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:97%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Easy Assembly</q></div><div class="diag">内置静音潜水泵持续循环水、可调水流、插电即用，无需接水管</div><div class="count"><b class="over-txt">344 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Material</q></div><div class="diag">聚树脂材质，轻便耐用，独特纹理带来自然视觉感</div><div class="count"><b>161 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:54%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Ideal Size</q></div><div class="diag">尺寸8.3×7.5×10.2英寸，办公室、阳台、客厅、度假屋都适用</div><div class="count"><b>152 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:51%"></i></span></div></div></div>
+    <p class="small">备注：第5条“Ideal Size”见 marknet 拍卖 lot 7299588（全文引用亚马逊原文），OneClearWinner 同款页面亦列出相同文本；n=1-4 来自 eversteadfinds（原文件来源）。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Amootek B0993P7RTF Tabletop Fountain 4 Level Tabletop Waterfall Indoor Meditation Fountain Office Home Relax Desktop Waterfall Includes Many Natural River Rocks LED Lights Bubble Ball Great Choice as Festival Gifts">
+    <summary><span class="rank">#7</span> Amootek <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81VM9%2Bf2X0L._AC_SL1500_.jpg" alt="ASIN B0993P7RTF 主图"></figure>
+    <p class="prodline">Tabletop Fountain 4 Level Tabletop Waterfall Indoor Meditation Fountain Office Home Relax Desktop Waterfall Includes Many Natural River Rocks LED Lights Bubble Ball Great Choice as Festival Gifts<br>
+    ASIN <span class="kbd">B0993P7RTF</span> · $24.99 · 3.8 分 · 1,226 条评论<br>
+    <a href="https://www.amazon.com/dp/B0993P7RTF" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://fielddaybackyard.com/products/b0993p7rtf" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Exquisite miniature fountain</q></div><div class="diag">约 7.48 英寸高，四层瀑布与天然石，多股水流发出轻柔水声</div><div class="count"><b class="over-txt">314 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>High quality material</q></div><div class="diag">高品质 ABS 塑料，无毒、轻便耐用</div><div class="count"><b>146 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:49%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Easy installation and maintenance</q></div><div class="diag">自带一体设计，无需额外配件或水管，插电开、拨开关关</div><div class="count"><b>244 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:81%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Enjoy the soothing sound of the water</q></div><div class="diag">昏暗房间或夜晚露台上听水声、看平静，感受自然</div><div class="count"><b>237 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:79%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Fountain Base</q></div><div class="diag">加水没过水泵、插电，带来宁静冥想的流水声</div><div class="count"><b>174 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:58%"></i></span></div></div></div>
+    <p class="small">备注：5 条全文经 fielddaybackyard 与 HiBid 两处独立镜像核对一致，HiBid 注明为亚马逊原文复制。原文存在多处缺空格与随机大写（如 wide,perfect、.It、Power、Your Fountain），字数按原文照计。注意：camexreview 的 Amootek 文章讲的是另一款（6.3×5.12×8.66 英寸树脂款），不是本 ASIN。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Alpine B00488V9MI Alpine Corporation WIN326 Indoor Tabletop Light-Up Tiered Rainforest Tree Trunk Water Fountain with LED Lights, 11&quot;, Brown">
+    <summary><span class="rank">#8</span> Alpine <span class="tag good">5 条齐全</span></summary>
+    <figure></figure>
+    <p class="prodline">Alpine Corporation WIN326 Indoor Tabletop Light-Up Tiered Rainforest Tree Trunk Water Fountain with LED Lights, 11&quot;, Brown<br>
+    ASIN <span class="kbd">B00488V9MI</span> · — · 4.1 分 · 760 条评论<br>
+    <a href="https://www.amazon.com/dp/B00488V9MI" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.amazon.ca/dp/B00488V9MI/ref=cm_sw_r_cso_fm_apan_dp_EXK32Q8P82VQ5MB90ARD?peakEvent=2&amp;skipTwisterOG=1" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>（无标题头）</q></div><div class="diag">尺寸 7×5×12 英寸，玻璃纤维材质，灰石与老树皮外观</div><div class="count"><b>82 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:27%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>（无标题头）</q></div><div class="diag">木石外观喷泉，模仿森林溪流、瀑布与滴水</div><div class="count"><b>116 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:39%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>（无标题头）</q></div><div class="diag">耐用材质，适配家庭、庭院与花园装饰</div><div class="count"><b>77 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:26%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>（无标题头）</q></div><div class="diag">自然外观，轻柔落水声营造宁静氛围</div><div class="count"><b>107 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:36%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>（无标题头）</q></div><div class="diag">含 1 年厂家质保</div><div class="count"><b>66 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:22%"></i></span></div></div></div>
+    <p class="small">备注：5 条均无标题头，为短句片段；标题写有 LED 灯，但 5 条正文未提灯光。第 1 条尺寸 7×5×12 英寸与商品参数 17.8×12.7×27.94 厘米（约 7×5×11 英寸）不一致。美站无报价（No featured offers available），价格栏留空，加站价 C$94.04；评分 4.1（760 条）取自加站同款镜像。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="WICHEMI B07T6ZPL27 WICHEMI Water Fountains Indoor Waterfall Tabletop Fountain with LED Light | Relaxing Water Feature, Meditation Fountain, Soothing Sound, Stress Relief, For Home Office Bedroom Decor, 10.6&quot;x9.1&quot;x6.9&quot;">
+    <summary><span class="rank">#9</span> WICHEMI <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71psjc5GNBL._AC_SL1500_.jpg" alt="ASIN B07T6ZPL27 主图"></figure>
+    <p class="prodline">WICHEMI Water Fountains Indoor Waterfall Tabletop Fountain with LED Light | Relaxing Water Feature, Meditation Fountain, Soothing Sound, Stress Relief, For Home Office Bedroom Decor, 10.6&quot;x9.1&quot;x6.9&quot;<br>
+    ASIN <span class="kbd">B07T6ZPL27</span> · $45.79 · 4.0 分 · 1,528 条评论<br>
+    <a href="https://www.amazon.com/dp/B07T6ZPL27" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://picclick.com/Water-Fountains-Indoor-Tabletop-Fountain-with-LED-Lights-355694810703.html" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Premium Material</q></div><div class="diag">高品质聚树脂，经久耐用、轻便；静音潜水泵持续循环水，保持水质干净无藻（水泵句并入本条，原文无单独标题头）</div><div class="count"><b class="over-txt">292 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:97%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Calming &amp; Relaxing</q></div><div class="diag">听瀑布水声入睡或减压；并称有助于达到更健康的空气湿度（无依据的健康宣称）</div><div class="count"><b class="over-txt">344 字符</b> <span class="tag bad">受限宣称</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Built-in LED Light</q></div><div class="diag">LED 灯光营造平静光晕，水流经仿石层，增添家居或办公室格调</div><div class="count"><b class="over-txt">263 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:88%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Perfect Size</q></div><div class="diag">约 10.6×9.1×6.9 英寸，室内外多场景适用</div><div class="count"><b>243 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:81%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Easy Assembly</q></div><div class="diag">含潜水泵与 LED 灯，无需水管，加水、插电、开机即用</div><div class="count"><b>202 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:67%"></i></span></div></div></div>
+    <p class="small">备注：5 条全文据 picclick 转录的 eBay 卖家页（亚马逊原文复制）核对。第 1 条的水泵句在原文中无单独标题头，并入第 1 条计字数。第 2 条同时超 254 字符，tag 按更严重的健康宣称记为 banned_claim。另有一行 Friendly Reminder（夏季蒸发快、及时补水清垢）不属于 5 条，未计入。</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="JOINDATAT B0BZDDNTWN Small Indoor Relaxation Tabletop Fountain, Zen Meditation Waterfall Feature with Color LED Light &amp; Natural Rocks, 4 Level Desk Waterfall for Home Office Bedroom Living Room Decoration (Style 1)">
+    <summary><span class="rank">#10</span> JOINDATAT <span class="tag bad">没找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71yXPvR31kL._AC_SL1500_.jpg" alt="ASIN B0BZDDNTWN 主图"></figure>
+    <p class="prodline">Small Indoor Relaxation Tabletop Fountain, Zen Meditation Waterfall Feature with Color LED Light &amp; Natural Rocks, 4 Level Desk Waterfall for Home Office Bedroom Living Room Decoration (Style 1)<br>
+    ASIN <span class="kbd">B0BZDDNTWN</span> · $25.19 · 3.8 分 · 367 条评论<br>
+    <a href="https://www.amazon.com/dp/B0BZDDNTWN" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：camexreview quotes only 2 bullets, both truncated with &#x27;...&#x27; (headers: Ideal Small Desktop Water Fountain / Soothing Zen Meditation Sound), so full original text and exact char counts are unavailable — not recorded. lovemagzine search returned no relevant hit; amazon.ca direct open returned 403; vswizard, ourmindandbody, littlebig-agency are review prose with no bullet list; no eBay/AliExpress/Temu mirror found.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="MSEONWXI B0CFDX5KKF MSEONWXI Tabletop Water Fountain Metal Lotus Circulating Fountain | Water Feature for Zen Home Decor Warm Yellow Scene Light">
+    <summary><span class="rank">#11</span> MSEONWXI <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81LTaeH9aEL._AC_SL1500_.jpg" alt="ASIN B0CFDX5KKF 主图"></figure>
+    <p class="prodline">MSEONWXI Tabletop Water Fountain Metal Lotus Circulating Fountain | Water Feature for Zen Home Decor Warm Yellow Scene Light<br>
+    ASIN <span class="kbd">B0CFDX5KKF</span> · $39.79 · 4.2 分 · 226 条评论<br>
+    <a href="https://www.amazon.com/dp/B0CFDX5KKF" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://lunas-mystic-emporium.net/product/tabletop-water-fountain-metal-lotus-circulating-fountain-water-feature-for-zen-home-decor-warm-yellow-scene-light/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Relaxing Waterfall Fountain</q></div><div class="diag">流水声营造禅意氛围，适合客厅、办公室、冥想角</div><div class="count"><b>199 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:66%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Elegant Tabletop Fountain Design</q></div><div class="diag">金色金属莲花造型，给空间加精致感</div><div class="count"><b>161 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:54%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Compact &amp; Versatile</q></div><div class="diag">桌面小尺寸，适合办公桌、床头柜、公寓角落</div><div class="count"><b>160 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:53%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Ready to Use</q></div><div class="diag">内置水泵、暖黄 LED、装饰石，插电即用</div><div class="count"><b>139 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:46%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Perfect Gift for Any Occasion</q></div><div class="diag">适合当生日、乔迁、节日礼物</div><div class="count"><b>158 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:53%"></i></span></div></div></div>
+    <p class="small">备注：5 bullets all from the same mirror page, in source order; separator is an en dash; bullet 1 &quot;tabletop fountain indoor&quot; is the source wording.</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Dyna-Living B09R3PM9RL Dyna-Living Tabletop Water Fountain Indoor Waterfalls Fountains with Colored LED Light Decorative Feng Shui Tabletop Fountain with Automatic Pump Best Home Gifts for Friends or Family">
+    <summary><span class="rank">#12</span> Dyna-Living <span class="tag good">5 条齐全</span></summary>
+    <figure></figure>
+    <p class="prodline">Dyna-Living Tabletop Water Fountain Indoor Waterfalls Fountains with Colored LED Light Decorative Feng Shui Tabletop Fountain with Automatic Pump Best Home Gifts for Friends or Family<br>
+    ASIN <span class="kbd">B09R3PM9RL</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B09R3PM9RL" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.amazon.com/dp/B09R3PM9RL" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Decorative Water Fountains Indoor</q></div><div class="diag">静音泵循环水流带轻柔水声，彩灯适配各种室内外装修，附尺寸</div><div class="count"><b class="over-txt">295 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:98%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>High Quality for Durable</q></div><div class="diag">高品质树脂结构耐用，精雕造型装饰房间</div><div class="count"><b class="over-txt">305 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>With Fresh-air Anytime</q></div><div class="diag">LED 彩灯流水增湿，称对健康有益（无依据的健康宣称）</div><div class="count"><b class="over-txt">276 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:92%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Easy To Use</q></div><div class="diag">加水插电即用</div><div class="count"><b>156 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:52%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Best Home Decoration</q></div><div class="diag">适合任何房间装饰，也是送父母、祖父母、朋友的居家好礼，可随时减压</div><div class="count"><b>221 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:74%"></i></span></div></div></div>
+    <p class="small">备注：第5条“Best Home Decoration”见亚马逊搜索索引的 listing 全文（camexreview 只引前2条且截断；shopabunda 的 Style 9/10 禅园款属于同 ASIN 不同变体，未混入）。来源 URL 沿用原文件的亚马逊链接，因该条即读自该 listing 的索引文本，亚马逊直连仍被屏蔽。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Haobos B0B4NH54J8 Haobos Indoor Fountain 4-Bowl Rockery Soothing Sound Tabletop Fountains Home/Office Decor Gift for Mom,Mother Day Present with A Small Plastic Pot to Grow Plant/Hebs By Yourself (Automatic Watering)">
+    <summary><span class="rank">#13</span> Haobos <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81%2BcGt30aZL._AC_SL1500_.jpg" alt="ASIN B0B4NH54J8 主图"></figure>
+    <p class="prodline">Haobos Indoor Fountain 4-Bowl Rockery Soothing Sound Tabletop Fountains Home/Office Decor Gift for Mom,Mother Day Present with A Small Plastic Pot to Grow Plant/Hebs By Yourself (Automatic Watering)<br>
+    ASIN <span class="kbd">B0B4NH54J8</span> · $41.99 · 4.2 分 · 457 条评论<br>
+    <a href="https://www.amazon.com/dp/B0B4NH54J8" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://us.findthedeal.org/fountain-bowl/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Perfect Size</q></div><div class="diag">尺寸 6.5×5.5×9.8 英寸，适合任何桌面</div><div class="count"><b>60 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:20%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Premium Material</q></div><div class="diag">轻便耐用的树脂仿石材质</div><div class="count"><b>76 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:25%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>LED Illumination</q></div><div class="diag">LED 灯光，夜间流水发光</div><div class="count"><b>76 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:25%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Plant Cultivation</q></div><div class="diag">附带小花盆，可种小植物自动浇水</div><div class="count"><b>77 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:26%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Easy Setup</q></div><div class="diag">加水即用，听流水声放松</div><div class="count"><b>58 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:19%"></i></span></div></div></div>
+    <p class="small">备注：Bullets are the &quot;Product Highlights&quot; lines reproduced identically across FindTheDeal, Ubuy, Nellis Auction and ImportItAll. Some mirrors list the same title under ASIN B0C2PZJKFY (possibly the same product relisted); bullet text is identical across mirrors.</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="BBabe B0GYF1D9JW BBabe 8.3” H Indoor Zen Tabletop Water Fountain, Rock Cascading Waterfall with Spinning Crystal Ball &amp; LED Light for Home Office Decor">
+    <summary><span class="rank">#14</span> BBabe <span class="tag bad">没找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71-WDxe0WGL._AC_SL1500_.jpg" alt="ASIN B0GYF1D9JW 主图"></figure>
+    <p class="prodline">BBabe 8.3” H Indoor Zen Tabletop Water Fountain, Rock Cascading Waterfall with Spinning Crystal Ball &amp; LED Light for Home Office Decor<br>
+    ASIN <span class="kbd">B0GYF1D9JW</span> · $36.16 · 4.4 分 · 3,607 条评论<br>
+    <a href="https://www.amazon.com/dp/B0GYF1D9JW" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：camexreview BBabe article contains no Amazon bullet quotes (review prose only); manualspro/manuals.plus FEATURES list is a user-manual list, excluded per rules; ubuy.la text is ubuy&#x27;s own editorial copy; thebridalbox, techyjagadeesha, wattersgardencenter, waterfountainonline are review/retailer prose with no ASIN tie and no About this item reproduction.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Amootek B0B3XKTZ5S Tabletop Fountain Rotating Ball Rock Waterfall Fountain Office Tabletop Fountains for Home Office Decor Includes Many Natural River Rocks Decorated with Colorful Lights and Rolling Ball">
+    <summary><span class="rank">#15</span> Amootek <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71E4odfQKXL._AC_SL1500_.jpg" alt="ASIN B0B3XKTZ5S 主图"></figure>
+    <p class="prodline">Tabletop Fountain Rotating Ball Rock Waterfall Fountain Office Tabletop Fountains for Home Office Decor Includes Many Natural River Rocks Decorated with Colorful Lights and Rolling Ball<br>
+    ASIN <span class="kbd">B0B3XKTZ5S</span> · $27.99 · 4.4 分 · 621 条评论<br>
+    <a href="https://www.amazon.com/dp/B0B3XKTZ5S" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.amazon.com/dp/B0B3XKTZ5S" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Indoor Zen Fountain</q></div><div class="diag">内置水泵多股细流带轻柔水声，装饰桌面、洗手台</div><div class="count"><b>236 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:79%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Ideal Size</q></div><div class="diag">尺寸约 9.05×7.08×10.63 英寸，树脂轻便耐用，多层岩石设计</div><div class="count"><b>199 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:66%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Easy to Use</q></div><div class="diag">无需额外管道，插电即用，水泵持续循环（建议用蒸馏水）</div><div class="count"><b class="over-txt">263 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:88%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Relieve Stress and Enjoy the Natural Sound of the Water</q></div><div class="diag">旋转水晶球映彩光，暗房间或阳台听水声减压</div><div class="count"><b class="over-txt">301 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Best Home Gifts</q></div><div class="diag">流水增湿、净化空气，适合送父母朋友</div><div class="count"><b>170 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:57%"></i></span></div></div></div>
+    <p class="small">备注：Bullets from the Amazon search-indexed snippet, verbatim including quirks: double colon after &quot;Ideal Size&quot;, missing spaces (&quot;dresser.adding&quot;, &quot;lights.Enjoying&quot;, &quot;experience.It&quot;, &quot;anyone.The&quot;).</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Homedics (LightScape) B0G7XFXKYL Homedics Indoor Relaxation Fountain with Light &amp; Natural Sound (Green) | Tabletop Water Fountain for Home or Office, Small Indoor Water Fountain with Quiet Pump, Soothing Zen Desktop Decor">
+    <summary><span class="rank">#16</span> Homedics (LightScape) <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/714LpxjB65L._AC_SL1500_.jpg" alt="ASIN B0G7XFXKYL 主图"></figure>
+    <p class="prodline">Homedics Indoor Relaxation Fountain with Light &amp; Natural Sound (Green) | Tabletop Water Fountain for Home or Office, Small Indoor Water Fountain with Quiet Pump, Soothing Zen Desktop Decor<br>
+    ASIN <span class="kbd">B0G7XFXKYL</span> · $29.99 · 3.4 分 · 137 条评论<br>
+    <a href="https://www.amazon.com/dp/B0G7XFXKYL" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://bestecomdeals.com/products/homedics-indoor-relaxation-fountain-with-light-and-natural-sound-B0G7XFXKYL" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>SOOTHING WATER FLOW FOR RELAXATION</q></div><div class="diag">流水声营造平静氛围，适合日常放松、专注工作</div><div class="count"><b>234 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:78%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>SOFT ACCENT LIGHT FOR AMBIENCE</q></div><div class="diag">内置暖光，适合卧室、客厅、冥想角、办公桌</div><div class="count"><b>236 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:79%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>COMPACT TABLETOP DESIGN</q></div><div class="diag">桌面小尺寸，适合书桌、架子、床头柜</div><div class="count"><b>229 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:76%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>QUIET PUMP WITH CONTINUOUS CIRCULATION</q></div><div class="diag">静音泵持续循环水流，居家办公都适用</div><div class="count"><b>204 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:68%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>EASY TO SET UP AND ENJOY</q></div><div class="diag">加水插电开开关，低维护，需定期补水</div><div class="count"><b>227 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:76%"></i></span></div></div></div>
+    <p class="small">备注：Bullets from the bestecomdeals &quot;About this item&quot; reproduction. Headers are ALL CAPS (pre-2024 style); content itself is within limits.</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="QINGYINGGE B0DF5C1HL7 ">
+    <summary><span class="rank">#17</span> QINGYINGGE <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline"><span class="small">标题未核实（没有找到可确认的镜像）</span><br>
+    ASIN <span class="kbd">B0DF5C1HL7</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0DF5C1HL7" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：ASIN search returns no fountain hits at all; brand search finds only other QINGYINGGE variants (nearest ASIN B0DF58ZQ6W, gold lotus 11in, model QYG-L012 — a different ASIN); the asianartsy copper-tone leaf USB fountain could not be tied to this ASIN, so it was not used and the title remains unconfirmed.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="Amootek B0D526SMHT Tabletop Fountain Indoor Waterfall Rock Fountain LED-Lights Water Feature Waterfall for Modern Home and Office Indoor Decoration">
+    <summary><span class="rank">#18</span> Amootek <span class="tag bad">没找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81PYxtK7aCL._AC_SL1500_.jpg" alt="ASIN B0D526SMHT 主图"></figure>
+    <p class="prodline">Tabletop Fountain Indoor Waterfall Rock Fountain LED-Lights Water Feature Waterfall for Modern Home and Office Indoor Decoration<br>
+    ASIN <span class="kbd">B0D526SMHT</span> · $26.99 · 4.0 分 · 455 条评论<br>
+    <a href="https://www.amazon.com/dp/B0D526SMHT" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：之前收录的 5 条（Mini Waterfall / Ideal Size / Easy Assembly / Relaxing water flow / Best Home Gifts）实际属于 #24（B0B4DDGHRR，Amootek 6.3 英寸款）的 listing，已撤下。B0D526SMHT 自身 listing 的五点标题头为 Modern Design / Indoor Water Feature Waterfall / High Quality Material / Easy to Use（见 findthedeal / wekompare），第 5 条未找到，全文待核实。不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Kalona B09ZJWYW3C Kalona Tabletop Water Fountain with Buddha, LED Light Indoor Waterfall | Buddha fountain creates soothing water sounds with LED glow, bringing peaceful Zen decor to your home, office or bedroom.">
+    <summary><span class="rank">#19</span> Kalona <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81Wg2hTNk1L._AC_SL1500_.jpg" alt="ASIN B09ZJWYW3C 主图"></figure>
+    <p class="prodline">Kalona Tabletop Water Fountain with Buddha, LED Light Indoor Waterfall | Buddha fountain creates soothing water sounds with LED glow, bringing peaceful Zen decor to your home, office or bedroom.<br>
+    ASIN <span class="kbd">B09ZJWYW3C</span> · $37.99 · 4.4 分 · 309 条评论<br>
+    <a href="https://www.amazon.com/dp/B09ZJWYW3C" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.truegether.com/kalona-9-6-tabletop-fountain-exquisite-smile-sitting-buddha-fountains-desk-wate/USER.122040dc-dfa3-4d53-ae07-7e87bd55145b/listing.html" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>It&#x27;s a standard wall plug</q></div><div class="diag">标准 110V 美式插头，手工感佛像造型经典耐看（原文无标题头，medidation 为原文拼写）</div><div class="count"><b>151 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:50%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Premium quality</q></div><div class="diag">优质树脂轻便耐用，静音潜水泵无噪音之忧</div><div class="count"><b>179 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:60%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Come with some cobbles</q></div><div class="diag">附带鹅卵石铺底，尺寸 7.1×7.1×9.6 英寸，适合家、办公室、卧室（原文无标题头）</div><div class="count"><b>199 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:66%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Exquisite hand-carved finish</q></div><div class="diag">手工雕刻细节，黄光倒影，宁静氛围助放松</div><div class="count"><b>247 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:82%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Perfect gift idea</q></div><div class="diag">独特设计百搭家居或办公室，乔迁或节日送亲友的佳选</div><div class="count"><b>226 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:75%"></i></span></div></div></div>
+    <p class="small">备注：第5条“Perfect gift idea”见 truegether 同页 About the item 栏（全文）；n=1-4 字数与 truegether 全文逐字核对一致（151/179/199/247）。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Amootek B0DGTH28YY Tabletop Fountain 4 Level Small Waterfall Fountain Indoor Relaxing Water Feature Meditation Fountain for Home Office Bedroom Decoration Including LED Lighting Natural Rocks as Festival Gifts">
+    <summary><span class="rank">#20</span> Amootek <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/812mv6Sg4bL._AC_SL1500_.jpg" alt="ASIN B0DGTH28YY 主图"></figure>
+    <p class="prodline">Tabletop Fountain 4 Level Small Waterfall Fountain Indoor Relaxing Water Feature Meditation Fountain for Home Office Bedroom Decoration Including LED Lighting Natural Rocks as Festival Gifts<br>
+    ASIN <span class="kbd">B0DGTH28YY</span> · $24.99 · 3.8 分 · 300 条评论<br>
+    <a href="https://www.amazon.com/dp/B0DGTH28YY" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://reviews.oneclearwinner.com/product/tabletop-fountain/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Ideal size</q></div><div class="diag">尺寸约 6.18×5.12×7.48 英寸，适合家、办公室、卧室、阳台</div><div class="count"><b>223 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:74%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Easy to Use</q></div><div class="diag">自带一体设计无需管道，插电开、拨开关关（与用户反馈无开关矛盾）</div><div class="count"><b>230 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:77%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Indoor fountain</q></div><div class="diag">四层水流缓落，岩石轻音乐，减压放松</div><div class="count"><b>203 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:68%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Unique gift options</q></div><div class="diag">流水增湿、净化空气，适合乔迁、节日送礼</div><div class="count"><b>246 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:82%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Whats in the Box</q></div><div class="diag">盒内清单：喷泉本体、鹅卵石、电源线水泵底座、说明书</div><div class="count"><b>140 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:47%"></i></span></div></div></div>
+    <p class="small">备注：Bullets as reproduced under &quot;Main Highlights&quot; on OneClearWinner for this exact title. Bullet 2 claims an on/off switch (&quot;just flip the switch&quot;) while user reviews say this model has no switch (must unplug); transcribed as shown.</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="（无品牌） B0FYQ23XMV Small Indoor Water Fountain, Zen Meditation Waterfall Feature with Automatic Pump &amp; Natural River Rocks, Tabletop Waterfall Fountain for Office Living Room Bedroom, 7.48” Tall">
+    <summary><span class="rank">#21</span> （无品牌） <span class="tag bad">没找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71oeO9CsyAL._AC_SL1500_.jpg" alt="ASIN B0FYQ23XMV 主图"></figure>
+    <p class="prodline">Small Indoor Water Fountain, Zen Meditation Waterfall Feature with Automatic Pump &amp; Natural River Rocks, Tabletop Waterfall Fountain for Office Living Room Bedroom, 7.48” Tall<br>
+    ASIN <span class="kbd">B0FYQ23XMV</span> · $25.99 · 4.0 分 · 471 条评论<br>
+    <a href="https://www.amazon.com/dp/B0FYQ23XMV" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：ASIN search and exact-title search return no hits and no mirror on any aggregator/marketplace checked; OneClearWinner lists the same 6.18x5.12x7.48in Amootek-style 4-level copy under a different title with no ASIN tie, so it was not attributed to this ASIN per rules.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="andady B09G63YXMV Ceramic Tabletop Fountain for Indoor and Home Decoration Table Desk Office Patio (Ceramic Pot Fountain) (Black)">
+    <summary><span class="rank">#22</span> andady <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/61h%2BwePZo-L._AC_SL1500_.jpg" alt="ASIN B09G63YXMV 主图"></figure>
+    <p class="prodline">Ceramic Tabletop Fountain for Indoor and Home Decoration Table Desk Office Patio (Ceramic Pot Fountain) (Black)<br>
+    ASIN <span class="kbd">B09G63YXMV</span> · $49.99 · 4.1 分 · 362 条评论<br>
+    <a href="https://www.amazon.com/dp/B09G63YXMV" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.shopabunda.com/products/andady-ceramic-tabletop-fountain-for-indoor-and-home-decoration-table-desk-office-patio-ceramic-pot-fountain-black" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Ceramic tabletop fountain</q></div><div class="diag">陶瓷桌面喷泉，室内家居装饰</div><div class="count"><b>51 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:17%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>size</q></div><div class="diag">尺寸：宽7.85英寸、高7.45英寸</div><div class="count"><b>20 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:7%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Material</q></div><div class="diag">材质：陶瓷</div><div class="count"><b>18 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:6%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>include</q></div><div class="diag">包含水泵、6英尺电源线，安装简易（原文有拼写错误）</div><div class="count"><b>65 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:22%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>pump is adjustable</q></div><div class="diag">水泵可调节水流大小</div><div class="count"><b>50 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:17%"></i></span></div></div></div>
+    <p class="small">备注：shopabunda &#x27;Features 5&#x27; lists 5 terse fragments, not header+sentence bullets; typo &#x27;instruciton&#x27; in the source. Desertcart.es shows 4 AI-generated headers instead (not Amazon bullets); cart2india bullets are for the different &#x27;with Ball&#x27; andady variant — not used. Confirmed: real glazed ceramic, 7.85 in W x 7.45 in H, adjustable pump, 6-ft cord, small plant pot in top.</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="MSEONWXI B0CFDZ1XSF MSEONWXI Tabletop Water Fountain – 3-Tier Rock Indoor Waterfall Fountain | Warm LED Light and DIY Planting Pot – Relaxing Small Water Feature for Desk or Home Decor">
+    <summary><span class="rank">#23</span> MSEONWXI <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81nk%2B41BKvL._AC_SL1500_.jpg" alt="ASIN B0CFDZ1XSF 主图"></figure>
+    <p class="prodline">MSEONWXI Tabletop Water Fountain – 3-Tier Rock Indoor Waterfall Fountain | Warm LED Light and DIY Planting Pot – Relaxing Small Water Feature for Desk or Home Decor<br>
+    ASIN <span class="kbd">B0CFDZ1XSF</span> · $37.99 · 3.8 分 · 232 条评论<br>
+    <a href="https://www.amazon.com/dp/B0CFDZ1XSF" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://top2best.com/fuentes-de-agua-para-interior" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Relaxing Ambiance</q></div><div class="diag">流水声营造平静舒缓的室内氛围</div><div class="count"><b>156 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:52%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Warm LED Light</q></div><div class="diag">内置暖光LED，适合冥想、瑜伽或睡前放松</div><div class="count"><b>161 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:54%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Space-saving Design</q></div><div class="diag">小巧轻便，可放桌子、架子或办公桌</div><div class="count"><b>181 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:60%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>DIY Planting</q></div><div class="diag">空盆+棉线吸水保湿，可自行种植物或多肉</div><div class="count"><b class="over-txt">301 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Easy to Use</q></div><div class="diag">加水插电即用，操作无忧</div><div class="count"><b>180 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:60%"></i></span></div></div></div>
+    <p class="small">备注：Full 5-bullet set from top2best (product 23061). Mirror rendering drops the colon after each header and ends bullets 1-4 with &#x27;..&#x27; — counts reflect the rendered text. Dims 5.5 x 5.5 x 9.9 in. A second MSEONWXI section on the same page (22028N variant) has slightly different wording — not used.</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Amootek B0B4DDGHRR Amootek Tabletop Fountain Relaxing Tabletop Waterfall Fountain with Natural River Rocks &amp; Color-Changing LED Lights - Indoor Zen Office/Home Decor Water Feature, 6.3&quot;x 5.12&quot;x 8.66&quot;">
+    <summary><span class="rank">#24</span> Amootek <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81Ce3AtvxxL._AC_SL1500_.jpg" alt="ASIN B0B4DDGHRR 主图"></figure>
+    <p class="prodline">Amootek Tabletop Fountain Relaxing Tabletop Waterfall Fountain with Natural River Rocks &amp; Color-Changing LED Lights - Indoor Zen Office/Home Decor Water Feature, 6.3&quot;x 5.12&quot;x 8.66&quot;<br>
+    ASIN <span class="kbd">B0B4DDGHRR</span> · $24.95 · 4.0 分 · 824 条评论<br>
+    <a href="https://www.amazon.com/dp/B0B4DDGHRR" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://vetranch.org/cat-water-fountain/aquapurr-fountain/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Mini Waterfall Fountain</q></div><div class="diag">彩灯下流水成迷你瀑布，装饰桌面、卧室、浴室等</div><div class="count"><b class="over-txt">289 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:96%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Ideal Size</q></div><div class="diag">约 6.3×5.12×8.66 英寸，优质树脂材质，轻便耐用</div><div class="count"><b>185 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:62%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Easy to use</q></div><div class="diag">一体式无需额外安装，内置水泵循环水（原文有语病）</div><div class="count"><b class="over-txt">305 字符</b> <span class="tag mut">其他</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Relaxing water flow relives stress</q></div><div class="diag">流水声带来放松，缓解一天的紧张（relives 为原文拼写）</div><div class="count"><b class="over-txt">308 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Best Home Gifts</q></div><div class="diag">流水增湿带来新鲜空气，是送父母朋友的居家好礼</div><div class="count"><b>170 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:57%"></i></span></div></div></div>
+    <p class="small">备注：vetranch 同款页列出该 listing 5 条全文（Mini / Ideal Size / Easy Assembly / Relaxing water flow relives stress / Best Home Gifts），OneClearWinner 亦列出其中 4 条。第 2 条已换为该 listing 真实的 Ideal Size（185 字）；原先的 Durable high quality material（213 字，6.3 英寸版）疑似另一 Amootek 变体文案，已撤下。Easy Assembly 在本行记为 Easy to use（305 字）。</p>
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="Oasis Supply B0GMS4WZ8Y Oasis Supply, 12.5&quot; Lighted Wedding Cake Water Fountain – Clear 3-Tier Decorative Cake Centerpiece Fountain, 10&quot; Wide, Plug-in (No Batteries), for Water Only">
+    <summary><span class="rank">#25</span> Oasis Supply <span class="tag warn">部分找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/61VzwWok8uL._AC_SL1500_.jpg" alt="ASIN B0GMS4WZ8Y 主图"></figure>
+    <p class="prodline">Oasis Supply, 12.5&quot; Lighted Wedding Cake Water Fountain – Clear 3-Tier Decorative Cake Centerpiece Fountain, 10&quot; Wide, Plug-in (No Batteries), for Water Only<br>
+    ASIN <span class="kbd">B0GMS4WZ8Y</span> · $79.95 · 3.9 分 · 33 条评论<br>
+    <a href="https://www.amazon.com/dp/B0GMS4WZ8Y" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://us.findthedeal.org/tabletop-water-fountain/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>3-TIER CASCADING WATER DISPLAY</q></div><div class="diag">大中小三层旋转叠水盘+内置灯光，婚礼蛋糕装饰焦点</div><div class="count"><b>241 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:80%"></i></span></div></div></div>
+    <p class="small">备注：仅 findthedeal 显示第 1 条；亚马逊搜索索引只有产品描述段落（5 段），无 About this item 条目；eBay/Walmart 未找到该婚礼蛋糕喷泉的镜像。n=2、n=3、n=4、n=5 未找到。</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="YMZGOUWU B0GV7J4JQY ">
+    <summary><span class="rank">#26</span> YMZGOUWU <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline"><span class="small">标题未核实（没有找到可确认的镜像）</span><br>
+    ASIN <span class="kbd">B0GV7J4JQY</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0GV7J4JQY" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：ASIN search returned only noise; Amazon UK/CA search no hit; eBay no hit; appliancemind lists a &#x27;3-Tier Transparent Glass Lotus Leaf&#x27; YMZGOUWU variant but without ASIN, so B0GV7J4JQY cannot be pinned to one variant — title left empty.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Amootek B0B3WQDV6T Amootek Table Top Fountain Spin Ball Rock Waterfall Fountain Office Table Top Fountain Includes Many Natural River Rocks Decorated with Colorful Lights and Rollers 9.05&quot; L x 6.95&quot; W x 10.25&quot; H">
+    <summary><span class="rank">#27</span> Amootek <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71NxLo9559L._AC_SL1500_.jpg" alt="ASIN B0B3WQDV6T 主图"></figure>
+    <p class="prodline">Amootek Table Top Fountain Spin Ball Rock Waterfall Fountain Office Table Top Fountain Includes Many Natural River Rocks Decorated with Colorful Lights and Rollers 9.05&quot; L x 6.95&quot; W x 10.25&quot; H<br>
+    ASIN <span class="kbd">B0B3WQDV6T</span> · $24.99 · 4.0 分 · 521 条评论<br>
+    <a href="https://www.amazon.com/dp/B0B3WQDV6T" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://buynowguide.com/articles/tabletop-waterfall-fountains-42a2f" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Indoor Zen Fountain</q></div><div class="diag">内置水泵循环成多股细流，潺潺水声，装饰桌面浴室等</div><div class="count"><b>235 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:78%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Ideal Size</q></div><div class="diag">约9.05×7.08×10.63英寸，高品质树脂，多层岩石造型（原文双冒号）</div><div class="count"><b>198 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:66%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Easy to Use</q></div><div class="diag">无需额外安装，插电即用，内置水泵持续循环</div><div class="count"><b class="over-txt">263 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:88%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Relieve Stress and Enjoy the Natural Sound of the Water</q></div><div class="diag">旋转水晶球映彩光，流水声如置身自然、缓解压力</div><div class="count"><b class="over-txt">300 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Best Home Gifts</q></div><div class="diag">流水可增加室内湿度、带来新鲜空气，适合送礼（功效说法无依据）</div><div class="count"><b>168 字符</b> <span class="tag warn">空泛</span><span class="bar "><i style="width:56%"></i></span></div></div></div>
+    <p class="small">备注：5 bullets from buynowguide, cross-checked against top2best (same text). Mirror rendering drops header colons; bullet 2 shows a literal double colon (&#x27;Ideal Size::&#x27;). Bullet dimensions 9.05x7.08x10.63 in differ from the top50.json title (9.05 L x 6.95 W x 10.25 H) — likely variant copy shared across sizes.</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="— B0HC41DRLS ">
+    <summary><span class="rank">#28</span> — <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline"><span class="small">标题未核实（没有找到可确认的镜像）</span><br>
+    ASIN <span class="kbd">B0HC41DRLS</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0HC41DRLS" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：Exact ASIN search (two queries) and eBay ASIN search returned nothing relevant; no mirror found.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="Pure Garden B075DKGBW5 Pure Garden Indoor Water Fountain With LED Lights- Lighted Waterfall Tabletop Fountain With Stone Wall and Soothing Sound for Office and Home Décor By Pure Garden">
+    <summary><span class="rank">#29</span> Pure Garden <span class="tag warn">部分找到</span></summary>
+    <figure></figure>
+    <p class="prodline">Pure Garden Indoor Water Fountain With LED Lights- Lighted Waterfall Tabletop Fountain With Stone Wall and Soothing Sound for Office and Home Décor By Pure Garden<br>
+    ASIN <span class="kbd">B075DKGBW5</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B075DKGBW5" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.shopabunda.com/products/indoor-water-fountain-with-led-lights-lighted-waterfall-tabletop-fountain-with-stone-wall-and-soothing-sound-for-office-and-home-decor-by-pure-garden" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>TABLETOP FOUNTAIN</q></div><div class="diag">LED灯光瀑布喷泉，现代+禅意设计，流水声营造宁静氛围</div><div class="count"><b>248 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>DURABLE DESIGN</q></div><div class="diag">坚固聚树脂材质，轻便耐用，配天然河石与LED灯</div><div class="count"><b>249 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>LOW MAINTENANCE</q></div><div class="diag">无需接水管、安装维护简单，经久耐用</div><div class="count"><b>246 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:82%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>EASY SET UP</q></div><div class="diag">组装后加水插电即用，UL认证水泵每小时循环47加仑</div><div class="count"><b>242 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:81%"></i></span></div></div></div>
+    <p class="small">备注：shopabunda 整页只列 4 条（虽标注 Features 5），第 5 条未见；4 条全文与原文件字数核对一致（标题头+空格计法）。Walmart 石墙款另有一套改写版 bullet（Modern Design / Durable Material / High Capacity 等），与亚马逊原文不同套，未混入。n=5 未找到。</p>
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="Haobos B0B4N16XQ6 House Decorative Indoor Fountain Meditation Gurgling Water Fountain,Women Gift for Mom, Home/Office Decor with Led Light/Cobbles(180041A)">
+    <summary><span class="rank">#30</span> Haobos <span class="tag warn">部分找到</span></summary>
+    <figure></figure>
+    <p class="prodline">House Decorative Indoor Fountain Meditation Gurgling Water Fountain,Women Gift for Mom, Home/Office Decor with Led Light/Cobbles(180041A)<br>
+    ASIN <span class="kbd">B0B4N16XQ6</span> · $33.99 · 4.1 分<br>
+    <a href="https://www.amazon.com/dp/B0B4N16XQ6" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://aquascapeoasi.premiumweb.store/products/haobos-10-4-indoor-fountain-with-led-light-cobbles" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>It&#x27;s A Standard Wall Plug(110v US Power Adapter)</q></div><div class="diag">标准墙插，110V美规电源适配器</div><div class="count"><b>48 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:16%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Indoor Fountain Is Made Of Premium Quality Plastic, This Decorative Tabletop Fountain Is Lightweight And Durable For Lasting Long</q></div><div class="diag">优质塑料制成，轻便耐用</div><div class="count"><b>129 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:43%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Comes With Quiet Submersible Pump, No Worry About The Pump Noise</q></div><div class="diag">配备静音潜水泵，无需担心泵噪音</div><div class="count"><b>64 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:21%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Please Fill The Fountain With Water First And Then Plug Into The Power Source</q></div><div class="diag">先加满水再插电</div><div class="count"><b>77 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:26%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>If The Engine Runs Dry, It Will Easily Reduce The Life Of The Engine And Make Noise</q></div><div class="diag">干转会缩短电机寿命并产生噪音</div><div class="count"><b>83 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:28%"></i></span></div></div></div>
+    <p class="small">备注：Bullets read on aquascapeoasi.premiumweb.store mirror for the 10.4in Haobos model (7.1x5.1x10.4in = model 180041A); page lists 9 dash-items, first 5 recorded; remaining 4 are ZEN/Meditation, Ideal Size, Unique Gift Idea and housewarming-gift lines. camexreview 180041A page is review prose only. Note: mirror shows rating 4.78/193 and $35.99 vs BuggyBusters snapshot 4.1 / $33.99 — verify before use.</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="TiCin B0FLY2X5W7 Indoor Tabletop Dolphin Water Fountain with LED Light – Ocean Theme Desk Decor and River Rocks, Relaxing Sound Machine for Sleep &amp; Office, Zen Home Décor Gift for Women, Living Room Decoration">
+    <summary><span class="rank">#31</span> TiCin <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81hLVNGritL._AC_SL1500_.jpg" alt="ASIN B0FLY2X5W7 主图"></figure>
+    <p class="prodline">Indoor Tabletop Dolphin Water Fountain with LED Light – Ocean Theme Desk Decor and River Rocks, Relaxing Sound Machine for Sleep &amp; Office, Zen Home Décor Gift for Women, Living Room Decoration<br>
+    ASIN <span class="kbd">B0FLY2X5W7</span> · $43.99 · 4.2 分 · 46 条评论<br>
+    <a href="https://www.amazon.com/dp/B0FLY2X5W7" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://cart2india.com/tabletop-fountains/ticin-tabletop-water-fountain-spinning-ball-light-fountain-with-two-cute-dolphins-for-home-office-decor-decorated-with-colorful-lights-and-rolling-ball/00000000004398710951" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>INDOOR FOUNTAIN</q></div><div class="diag">营造宁静浪漫氛围，适用客厅、卧室、浴室或办公室。</div><div class="count"><b>152 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:51%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>ELEGANT ACCESSORY</q></div><div class="diag">两只海豚立于海浪造型，作餐桌、茶几或厨房岛台的摆件。</div><div class="count"><b>233 字符</b> <span class="tag mut">其他</span><span class="bar near"><i style="width:78%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>RELAXED VIBES</q></div><div class="diag">层层流水声像小瀑布，配暖光，营造禅意氛围、安定心神。</div><div class="count"><b>181 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:60%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>EASY SET UP</q></div><div class="diag">插 USB 线、往下层水盆加水，内置水泵即出水，无需复杂安装。</div><div class="count"><b>177 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:59%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>IDEAL SIZE</q></div><div class="diag">尺寸 9×8×11 英寸，树脂材质、USB 供电，安全耐用。</div><div class="count"><b>178 字符</b> <span class="tag mut">其他</span><span class="bar "><i style="width:59%"></i></span></div></div></div>
+    <p class="small">备注：5 条标题头均为全大写（2024 年新规前的旧写法），故 tag 标 other；字数均在 254 以内。镜像页标题与 top50 标题不同（镜像为 Spinning Ball Light Fountain with Two Cute Dolphins，型号 FE004），且镜像页未显示 ASIN，归属按 TiCin 海豚款认定。第 5 条末尾并入一句 Materials（树脂/USB/安全耐用），疑似镜像页合并所致，字数按镜像所示全文计算。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="MAOCHI B0CDLJZVBP MAOCHI Tabletop Waterfall Fountain with LED Light, Indoor Zen Relaxation Desktop Water Feature with Automatic Silent Pump &amp; Natural Stones, Desk Fountain for Home Office Decor, Stress Relief Gift">
+    <summary><span class="rank">#32</span> MAOCHI <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71lnOzeIz9L._AC_SL1500_.jpg" alt="ASIN B0CDLJZVBP 主图"></figure>
+    <p class="prodline">MAOCHI Tabletop Waterfall Fountain with LED Light, Indoor Zen Relaxation Desktop Water Feature with Automatic Silent Pump &amp; Natural Stones, Desk Fountain for Home Office Decor, Stress Relief Gift<br>
+    ASIN <span class="kbd">B0CDLJZVBP</span> · $38.99 · 4.0 分 · 362 条评论<br>
+    <a href="https://www.amazon.com/dp/B0CDLJZVBP" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://vetranch.org/cat-water-fountain/aquapurr-fountain/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Tabletop Water Fountain</q></div><div class="diag">树脂仿天然叠层石板、苔藓点缀，内置暖光 LED 照亮流水，作客厅、书桌或卧室的摆件。</div><div class="count"><b class="over-txt">290 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:97%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Promotes relaxation</q></div><div class="diag">流水声营造宁静氛围，助放松减压，有镇静心神之效</div><div class="count"><b>214 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:71%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Easy to set up</q></div><div class="diag">无需接水管，加水插电即用，组装简单</div><div class="count"><b>153 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:51%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Adds a decorative touch</q></div><div class="diag">多款设计风格，作家居或办公室的中心摆件或点缀</div><div class="count"><b>234 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:78%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Can improve air quality</q></div><div class="diag">天然树脂喷泉加湿干燥空气，冬季尤其有益</div><div class="count"><b>142 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:47%"></i></span></div></div></div>
+    <p class="small">备注：n=2-5 见 vetranch 同款页 Features 栏（标题与亚马逊 B0CDLJZVBP 完全一致，RJ-23029 三碗河石款），bestdealradar 亦列出其中 Promotes relaxation / Easy to set up 两条。注意：vetranch 另有第 5 条“Artistic design”（154 字）未入行，因本行已有 wekompare 的 n=1；且 wekompare 的 n=1 描述为叠层石板+苔藓款，与 vetranch 的通用模板文案疑似不同变体/渲染，引用时需注明。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Amootek B09QT7HG9X Tabletop Fountain Indoor Waterfall Meditation Fountain Like Layers of Rock Desktop Water Feature Includes Many Natural River Rock LED Lights Rolling Decorative Bubble Balls">
+    <summary><span class="rank">#33</span> Amootek <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71C-LYM3BIL._AC_SL1500_.jpg" alt="ASIN B09QT7HG9X 主图"></figure>
+    <p class="prodline">Tabletop Fountain Indoor Waterfall Meditation Fountain Like Layers of Rock Desktop Water Feature Includes Many Natural River Rock LED Lights Rolling Decorative Bubble Balls<br>
+    ASIN <span class="kbd">B09QT7HG9X</span> · $24.95 · 4.2 分 · 777 条评论<br>
+    <a href="https://www.amazon.com/dp/B09QT7HG9X" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://snapklik.com/en-ky/product/tabletop-fountain-indoor-waterfall-rock-fountain-led-lights-water-feature-waterfall-for-modern-home-and-office-indoor-decoration/0WH64PZ7M3C05" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Modern Design</q></div><div class="diag">现代自然设计、禅意元素，给室内装饰增添美感与宁静。</div><div class="count"><b>142 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:47%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Easy to Use</q></div><div class="diag">一体式设计无需额外管件，加水通电即用；内置水泵持续循环，宣称用蒸馏水更安全干净、防藻。</div><div class="count"><b class="over-txt">340 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>High Quality Material</q></div><div class="diag">硬质聚树脂材质，结实耐用。</div><div class="count"><b>122 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:41%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Indoor Water Feature Waterfall</q></div><div class="diag">多彩 LED 灯光加流水声，助放松，并宣称可把环境空气湿度调节到更健康水平。</div><div class="count"><b class="over-txt">272 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:91%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Ideal Size</q></div><div class="diag">尺寸 6.3×5.12×8.66 英寸，适用办公室、庭院、客厅、卧室，可作礼物。</div><div class="count"><b>242 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:81%"></i></span></div></div></div>
+    <p class="small">备注：wekompare 同款页独立出现了其中 4 条（Modern Design / Indoor Water Feature Waterfall / High Quality Material / Easy to Use），可互相印证。注意：镜像型号 AM-513 与该 ASIN 在 desertcart 上的型号 VES3193 不一致（同品牌、同尺寸），归属存疑，已标注。镜像原文有排版缺失（Design:Unique 缺空格、algae free.you can 缺空格、句末 ..），字数按镜像所示原文计算。</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="Nature&#x27;s Mark B01NBX47AR Nature&#x27;s Mark 6&quot; Tall Cascading Bowl and Brick LED Table-top Fountain">
+    <summary><span class="rank">#34</span> Nature&#x27;s Mark <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline">Nature&#x27;s Mark 6&quot; Tall Cascading Bowl and Brick LED Table-top Fountain<br>
+    ASIN <span class="kbd">B01NBX47AR</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B01NBX47AR" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：camexreview page opened: review prose only, no Amazon bullet list. lovemagzine / shopabunda / eBay / ubuy / Amazon UK / AliExpress / Temu searches found no mirror for this ASIN; desertcart shows only its own written bullets, not Amazon originals.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="JOINDATAT B0FH6Z64K5 Tabletop Water Fountain with LED Lights, Indoor Resin Waterfall Fountain for Desk Office Home Decor, Zen Meditation Relaxation Feature with ON/Off Switch and Pebbles">
+    <summary><span class="rank">#35</span> JOINDATAT <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline">Tabletop Water Fountain with LED Lights, Indoor Resin Waterfall Fountain for Desk Office Home Decor, Zen Meditation Relaxation Feature with ON/Off Switch and Pebbles<br>
+    ASIN <span class="kbd">B0FH6Z64K5</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0FH6Z64K5" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：ASIN search: vswizard page is AI prose with no ASIN; camexreview &#x27;Small Indoor Relaxation&#x27; quotes 2 bullets but truncated and tied to a different ASIN (B0BZDDNTWN, confirmed in search result). eBay / ubuy / shopabunda / desertcart / findthedeal searches found nothing for B0FH6Z64K5.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="— B0GY8TCCMJ ">
+    <summary><span class="rank">#36</span> — <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline"><span class="small">标题未核实（没有找到可确认的镜像）</span><br>
+    ASIN <span class="kbd">B0GY8TCCMJ</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0GY8TCCMJ" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：Exact ASIN search (two queries) and eBay ASIN search returned nothing relevant; no mirror found.不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="GOSSI B0BLS8L85Y GOSSI Meditation Waterfall Fountain with LED Lights, Indoor Tabletop Water Fountain Decorated with Natural River Rocks, Office &amp; Home Relaxation Decor, Christmas Decoration">
+    <summary><span class="rank">#37</span> GOSSI <span class="tag warn">部分找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/81UqHjSbFhL._AC_SL1500_.jpg" alt="ASIN B0BLS8L85Y 主图"></figure>
+    <p class="prodline">GOSSI Meditation Waterfall Fountain with LED Lights, Indoor Tabletop Water Fountain Decorated with Natural River Rocks, Office &amp; Home Relaxation Decor, Christmas Decoration<br>
+    ASIN <span class="kbd">B0BLS8L85Y</span> · $39.99 · 4.2 分 · 364 条评论<br>
+    <a href="https://www.amazon.com/dp/B0BLS8L85Y" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://us.findthedeal.org/fountain/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Indoor Zen Fountain</q></div><div class="diag">内置水泵让水从泉眼涌出，形成多股溪流和瀑布并伴有轻柔水声，适合书房、客厅、卧室或办公室，增添自然美感。</div><div class="count"><b class="over-txt">319 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:100%"></i></span></div></div></div>
+    <p class="small">备注：FindTheDeal仅展示第1条bullet（与亚马逊bullet 1一致）；亚马逊搜索摘要只有产品描述散文，无bullet全文；lovemagzine无此款页面；desertcart/ubuy为自写文案未用；eBay/Amazon UK无命中。</p>
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="MSEONWXI B0FJQLC436 Mseonwxi Resin Tabletop Waterfall Fountain with LED Light &amp; Plant Pot, Indoor Desk Water Fountains for Home Office Decor (22028N)">
+    <summary><span class="rank">#38</span> MSEONWXI <span class="tag warn">部分找到</span></summary>
+    <figure></figure>
+    <p class="prodline">Mseonwxi Resin Tabletop Waterfall Fountain with LED Light &amp; Plant Pot, Indoor Desk Water Fountains for Home Office Decor (22028N)<br>
+    ASIN <span class="kbd">B0FJQLC436</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0FJQLC436" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://us.findthedeal.org/fountain/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Tranquil Indoor Decor</q></div><div class="diag">层叠水流配暖色LED灯，营造宁静氛围，适合客厅、卧室或办公室。</div><div class="count"><b>211 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:70%"></i></span></div></div></div>
+    <p class="small">备注：FindTheDeal仅展示第1条bullet；亚马逊摘要确认About this item存在但内容未展开；lovemagzine无此款；shopabunda/loftwyn的4条Features属于同品牌23061款未用；eBay按ASIN/型号搜索无命中。</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="WICHEMI B0H6WYFLXQ ">
+    <summary><span class="rank">#39</span> WICHEMI <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline"><span class="small">标题未核实（没有找到可确认的镜像）</span><br>
+    ASIN <span class="kbd">B0H6WYFLXQ</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0H6WYFLXQ" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：ASIN在各引擎均无命中；WICHEMI Style 6的5条bullet属于ASIN B07T6ZPL27（ubuy证实），与本ASIN无关未用；shopspikes未检索到该款页面；eBay/AliExpress无命中；标题仍无法确认。不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="MAOCHI B0CD232WYQ MAOCHI Tabletop Water Fountain Decor, Peacock with LED Glass Color Changing Globe, Relaxation Decorative Desktop Water Zen Fountain for Home/Office, Living Room Décor. 13.78&quot; Tall">
+    <summary><span class="rank">#40</span> MAOCHI <span class="tag warn">部分找到</span></summary>
+    <figure></figure>
+    <p class="prodline">MAOCHI Tabletop Water Fountain Decor, Peacock with LED Glass Color Changing Globe, Relaxation Decorative Desktop Water Zen Fountain for Home/Office, Living Room Décor. 13.78&quot; Tall<br>
+    ASIN <span class="kbd">B0CD232WYQ</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0CD232WYQ" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://wekompare.com/the-best-tabletop-fountains/" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Improves air quality</q></div><div class="diag">流水加湿，改善室内空气质量，干燥季节尤其有益。</div><div class="count"><b class="over-txt">280 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:93%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Artistic design</q></div><div class="diag">孔雀造型本身是艺术品，增添优雅精致感。</div><div class="count"><b>244 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:81%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Adds beauty to your home or garden</q></div><div class="diag">孔雀雕塑细节与鲜艳色彩，美化家居或花园环境。</div><div class="count"><b>字数未核实</b> <span class="tag warn">空泛</span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Low-maintenance</q></div><div class="diag">树脂轻便耐用，清洁简单，擦拭加水即可。</div><div class="count"><b>字数未核实</b> <span class="tag good">合规</span></div></div></div>
+    <p class="small">备注：n=1、n=2 全文见 findthedeal（美/英站）与 techbloat/umatechnology 的亚马逊数据：n=1 两句完整版 280 字（超 254 上限，tag 由 vague 改为 overlong），n=2 完整版 244 字（tag 改为 compliant）；n=3、n=4 仍只有 wekompare 的截断标题头，无法得出精确字数，chars 仍为 null。第 5 条未找到（同款通用模板另有 Promotes relaxation / Easy to set up 等条，但未证实属于孔雀款 listing，未采用）。</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="xpiyaer B0948SZHKP ">
+    <summary><span class="rank">#41</span> xpiyaer <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline"><span class="small">标题未核实（没有找到可确认的镜像）</span><br>
+    ASIN <span class="kbd">B0948SZHKP</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0948SZHKP" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：ASIN在各引擎均无命中；xpiyaer 15.7英寸款为B09Z6FQPNH、8.3英寸水晶球款为B07WXMYG5G，均非本ASIN；10.6英寸4层碗款（FindTheDeal有Decent Size一条）未查到ASIN，无法确认是否属于B0948SZHKP故未用；eBay/AliExpress/Temu及Amazon UK/CA无命中；标题仍无法确认。不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="GOSSI B0BLRYPBDY GOSSI 3-Tier Stone Wall Tabletop Water Fountain with Natural River Rocks, LED Lights, Zen Meditation Waterfall for Office and Home Decor, Relaxing Desktop Fountain, Christmas Decoration">
+    <summary><span class="rank">#42</span> GOSSI <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/819nqxxZxTL._AC_SL1500_.jpg" alt="ASIN B0BLRYPBDY 主图"></figure>
+    <p class="prodline">GOSSI 3-Tier Stone Wall Tabletop Water Fountain with Natural River Rocks, LED Lights, Zen Meditation Waterfall for Office and Home Decor, Relaxing Desktop Fountain, Christmas Decoration<br>
+    ASIN <span class="kbd">B0BLRYPBDY</span> · $39.99 · 4.1 分 · 493 条评论<br>
+    <a href="https://www.amazon.com/dp/B0BLRYPBDY" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://bestdealradar.com/stone-tabletop-fountains.html" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Indoor fountain</q></div><div class="diag">内置循环水泵造出6道瀑布，水声清晰，忙完可冥想放松</div><div class="count"><b>249 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Natural appearance</q></div><div class="diag">外观像岩石城堡，山泉从顶流下，潺潺水声带来自然感</div><div class="count"><b>189 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:63%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Suitable size</q></div><div class="diag">尺寸21x16.5x23.5cm、1.76磅，办公室、餐厅等多场合可用</div><div class="count"><b>148 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:49%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Durable</q></div><div class="diag">树脂材质耐候、高质量水泵持续流水，保养得当可用多年</div><div class="count"><b>228 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:76%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Easy to use</q></div><div class="diag">加适量水、插电即用，立即享受流水声</div><div class="count"><b>172 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:57%"></i></span></div></div></div>
+    <p class="small">备注：5条齐全；字数按镜像页文本统计，镜像排版丢了第2条标题后的分隔符，已按 - 补齐计数。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="WEMAKMAK B0FBLCGYZP Tabletop Waterfall Fountain with Color-Changing LED Lights, 11-Inch Indoor Resin Rockery Fountain with Adjustable Pump &amp; Faux Bonsai Tree for Home, Bedroom, Office &amp; Desk Décor">
+    <summary><span class="rank">#43</span> WEMAKMAK <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/713s5ZbVa-L._AC_SL1500_.jpg" alt="ASIN B0FBLCGYZP 主图"></figure>
+    <p class="prodline">Tabletop Waterfall Fountain with Color-Changing LED Lights, 11-Inch Indoor Resin Rockery Fountain with Adjustable Pump &amp; Faux Bonsai Tree for Home, Bedroom, Office &amp; Desk Décor<br>
+    ASIN <span class="kbd">B0FBLCGYZP</span> · $48.63 · 3.9 分 · 104 条评论<br>
+    <a href="https://www.amazon.com/dp/B0FBLCGYZP" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://buynowguide.com/articles/tabletop-waterfall-fountains-42a2f" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Mini fountain with light &amp; flowing water</q></div><div class="diag">仿真假山石+流水+假盆景，画面宁静，还能给空气加湿</div><div class="count"><b>210 字符</b> <span class="tag mut">其他</span><span class="bar near"><i style="width:70%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Relaxing water sound &amp; soft glow</q></div><div class="diag">流水声轻柔、LED灯光柔和，适合睡前、办公室、冥想时放松</div><div class="count"><b>207 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:69%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Plug in &amp; enjoy</q></div><div class="diag">加水、接泵、插电即用，无需接水管，可调水泵持续流水</div><div class="count"><b>185 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:62%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Durable resin with natural look</q></div><div class="diag">轻质耐磨树脂+人造植物，耐用易清洁，放桌面、床头、鱼缸顶都行</div><div class="count"><b>209 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:70%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Great gift for any space</q></div><div class="diag">既是装饰加湿器又是桌面摆件，送朋友、同事都合适</div><div class="count"><b>210 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:70%"></i></span></div></div></div>
+    <p class="small">备注：5条齐全（buynowguide与top2best两处一致）；第1条含humidifies the air加湿宣称，标题本身也叫Humidifier；第4条镜像排版丢了冒号后的空格，已补齐计数。</p>
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="Kalona B0BZMJ4N4P Kalona Décor Desktop Fountain - 10&quot; 4-Tier Design with Imitation Stone, Indoor Waterfall Tabletop River Rocks &amp; Resin Material for Serene Meditation &amp; Relaxation - Ideal for Home &amp; Office Decor">
+    <summary><span class="rank">#44</span> Kalona <span class="tag warn">部分找到</span></summary>
+    <figure></figure>
+    <p class="prodline">Kalona Décor Desktop Fountain - 10&quot; 4-Tier Design with Imitation Stone, Indoor Waterfall Tabletop River Rocks &amp; Resin Material for Serene Meditation &amp; Relaxation - Ideal for Home &amp; Office Decor<br>
+    ASIN <span class="kbd">B0BZMJ4N4P</span> · $37.99 · — 分<br>
+    <a href="https://www.amazon.com/dp/B0BZMJ4N4P" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.shopabunda.com/products/decor-desktop-fountain-10-4-tier-design-with-imitation-stone-indoor-waterfall-tabletop-river-rocks-resin-material-for-serene-meditation-relaxation-ideal-for-home-office-decor" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Indoor fountain</q></div><div class="diag">内置循环水泵造出5道瀑布，水声清晰，忙完可冥想放松</div><div class="count"><b>248 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Natural appearance</q></div><div class="diag">外观像岩石城堡，山泉从顶流下，潺潺水声带来自然感</div><div class="count"><b>188 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:63%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Suitable size</q></div><div class="diag">尺寸21x16.5x25.5cm、1.385磅，办公室、休闲、阅读等多场合可用</div><div class="count"><b>149 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:50%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Durable</q></div><div class="diag">树脂材质耐候、高质量水泵持续流水，保养得当可用多年</div><div class="count"><b>227 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:76%"></i></span></div></div></div>
+    <p class="small">备注：shopabunda 整页只列 4 条（虽标注 Features 5），第 5 条未见；4 条全文与原文件字数逐字核对一致（248/188/149/227）。nursora 所引 9 瀑布款为另一 Kalona（23113 三碗款），非本款（4 层 5 瀑布），未采用。n=5 未找到。</p>
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Ferrisland B07TNJPK7P Ferrisland Resin LED Indoor Water Fountains | Office, Home Relocation Gifts">
+    <summary><span class="rank">#45</span> Ferrisland <span class="tag good">5 条齐全</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71IypzuGdbL._AC_SL1500_.jpg" alt="ASIN B07TNJPK7P 主图"></figure>
+    <p class="prodline">Ferrisland Resin LED Indoor Water Fountains | Office, Home Relocation Gifts<br>
+    ASIN <span class="kbd">B07TNJPK7P</span> · $39.39 · 4.2 分 · 1,038 条评论<br>
+    <a href="https://www.amazon.com/dp/B07TNJPK7P" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://bestecomdeals.com/products/ferrisland-resin-led-indoor-water-fountains-B07TNJPK7P" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Decorative accent</q></div><div class="diag">放在厨房台面、客厅桌或办公桌上的装饰品，能惊艳客人</div><div class="count"><b>241 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:80%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Soothing relaxation</q></div><div class="diag">瀑布水声带来放松安宁，听着入睡或缓解压力</div><div class="count"><b>223 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:74%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Built-in automatic pump</q></div><div class="diag">内置静音潜水泵持续循环水流，可调水量、插电即用</div><div class="count"><b class="over-txt">258 字符</b> <span class="tag bad">超长</span><span class="bar over"><i style="width:86%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Lights up the mood</q></div><div class="diag">三层鸟鸣造型配微妙LED灯光，看着舒服</div><div class="count"><b>196 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:65%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Indoor safe</q></div><div class="diag">室内多处可放：卧室、花园、露台都行</div><div class="count"><b>195 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:65%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">6</div><div class="bullet-body"><div class="bullet-head"><q>Compact dimensions</q></div><div class="diag">尺寸7x7x9.05英寸，不占桌面</div><div class="count"><b>183 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:61%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">7</div><div class="bullet-body"><div class="bullet-head"><q>Complete fountain kit</q></div><div class="diag">盒内含喷泉、水泵、电源线、LED灯，110V美标插头即装即用</div><div class="count"><b>197 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:66%"></i></span></div></div></div>
+    <p class="small">备注：7条齐全（多于常规5条）；第3条258字符，超254上限；bestecomdeals标注$39.99、4.2分、1034条评论，与快照（$39.39、4.2、1038）接近。</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="— B0H38C34ZG ">
+    <summary><span class="rank">#46</span> — <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline"><span class="small">标题未核实（没有找到可确认的镜像）</span><br>
+    ASIN <span class="kbd">B0H38C34ZG</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0H38C34ZG" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：ASIN精确搜索（含amazon限定）在各引擎均无任何相关命中；eBay/AliExpress/Temu及Amazon UK/CA/AU无命中；品牌与标题均无法确认。不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="Umbra B0DF94WHDX Umbra Stream Water Fountain, Indoor Tabletop Zen Desktop, Sand | Improves air quality, USB powered, holds 3.5 inch planter, up to 50 hours, recycled plastic">
+    <summary><span class="rank">#47</span> Umbra <span class="tag warn">部分找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/71XnziwLTEL._AC_SL1500_.jpg" alt="ASIN B0DF94WHDX 主图"></figure>
+    <p class="prodline">Umbra Stream Water Fountain, Indoor Tabletop Zen Desktop, Sand | Improves air quality, USB powered, holds 3.5 inch planter, up to 50 hours, recycled plastic<br>
+    ASIN <span class="kbd">B0DF94WHDX</span> · $42.99 · 4.1 分 · 209 条评论<br>
+    <a href="https://www.amazon.com/dp/B0DF94WHDX" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.rona.ca/en/product/umbra-stream-indoor-plastic-tabletop-water-fountain-and-planter-1019510-1313-332077371" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Modern, desktop water fountain</q></div><div class="diag">USB供电的现代桌面喷泉，适合放办公桌</div><div class="count"><b>93 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:31%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Provides instant relaxation</q></div><div class="diag">立即放松、减压，享受Stream的舒缓效果</div><div class="count"><b>79 字符</b> <span class="tag warn">空泛</span><span class="bar "><i style="width:26%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Integrated storage</q></div><div class="diag">自带储物格，可放3.5英寸花盆或其他小物</div><div class="count"><b>114 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:38%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Made of recycled materials</q></div><div class="diag">再生塑料+再生混合木纤维制成</div><div class="count"><b>118 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:39%"></i></span></div></div></div>
+    <p class="small">备注：亚马逊自家 5 条未找到：amazon.ca 只有产品描述段落，无 About this item 条目；findthedeal 只显示第 1 条（MODERN, DESKTOP WATER FOUNTAIN）；RONA 4 条为零售商改写版。标题关键词提示第 5 条可能与 50 小时续航或改善空气质量有关，但未找到逐字原文，未采用。n=5 未找到。</p>
+  </details>
+
+  <details class="prod" data-status="not_found" data-search="— B0GXDRGG83 ">
+    <summary><span class="rank">#48</span> — <span class="tag bad">没找到</span></summary>
+    <figure></figure>
+    <p class="prodline"><span class="small">标题未核实（没有找到可确认的镜像）</span><br>
+    ASIN <span class="kbd">B0GXDRGG83</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B0GXDRGG83" target="_blank" rel="noopener">在亚马逊上看这款 →</a></p>
+    <p class="small">没找到：ASIN精确搜索在各引擎均无任何相关命中；eBay/AliExpress/Temu及Amazon UK/CA/AU无命中；品牌与标题均无法确认。不是没有五点，是亚马逊不让直接读、镜像站也没有收录这款。在你自己的浏览器里打开商品页可以看到原文。</p>
+    
+  </details>
+
+  <details class="prod" data-status="found_all" data-search="Haobos B09ZH3SYQG Indoor Waterfall Fountain 4-Tier Cascading Bowl Home Décor Relaxation Zen Meditation Tabletop Fountain Artistic Desk Fountains with LED/Rocks Home/Office Decoration">
+    <summary><span class="rank">#49</span> Haobos <span class="tag good">5 条齐全</span></summary>
+    <figure></figure>
+    <p class="prodline">Indoor Waterfall Fountain 4-Tier Cascading Bowl Home Décor Relaxation Zen Meditation Tabletop Fountain Artistic Desk Fountains with LED/Rocks Home/Office Decoration<br>
+    ASIN <span class="kbd">B09ZH3SYQG</span> · — · — 分<br>
+    <a href="https://www.amazon.com/dp/B09ZH3SYQG" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://hibid.com/lot/284355072/indoor-waterfall-fountain-4-tier?ref=lot-list" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Ideal Size</q></div><div class="diag">约5.9x4.1x9.3英寸，桌面、书桌、浴室台面、梳妆台都适合</div><div class="count"><b>146 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:49%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>High Quality</q></div><div class="diag">高质量、外观自然、水声舒缓，送家人朋友的好礼物</div><div class="count"><b>148 字符</b> <span class="tag warn">空泛</span><span class="bar "><i style="width:49%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Simple and Elegant Design</q></div><div class="diag">树桩假山造型简洁优雅，水流声悦耳，黄色反光灯营造宁静氛围</div><div class="count"><b>234 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:78%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Easy to Set Up</q></div><div class="diag">插电、加水，内置水泵即出水流，无需复杂安装</div><div class="count"><b>167 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:56%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Low-maintenance</q></div><div class="diag">树脂喷泉低维护，加水、偶尔清洁即可</div><div class="count"><b>181 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:60%"></i></span></div></div></div>
+    <p class="small">备注：标题出自desertcart镜像（ASIN已核对），型号21132A；5条出自HiBid拍卖页对亚马逊原文的转载，tiendamia亦有相同条目；亚马逊价格未找到（desertcart标价为转售加价，未采用），评分未找到；第1条镜像排版丢了句号后的空格，已补齐计数。</p>
+  </details>
+
+  <details class="prod" data-status="found_partial" data-search="Kalona B0B4N55FCV Kalona Tabletop Waterfall Fountain Rockery Fountains Soothing Sound Tabletop Fountains Home/Office Decor with a Small Plastic Pot to Grow The Plant by Yourself(Automatic Watering)(22020)">
+    <summary><span class="rank">#50</span> Kalona <span class="tag warn">部分找到</span></summary>
+    <figure><img loading="lazy" src="https://m.media-amazon.com/images/I/719Rw7lC9fL._AC_SL1500_.jpg" alt="ASIN B0B4N55FCV 主图"></figure>
+    <p class="prodline">Kalona Tabletop Waterfall Fountain Rockery Fountains Soothing Sound Tabletop Fountains Home/Office Decor with a Small Plastic Pot to Grow The Plant by Yourself(Automatic Watering)(22020)<br>
+    ASIN <span class="kbd">B0B4N55FCV</span> · $37.99 · 4.1 分 · 240 条评论<br>
+    <a href="https://www.amazon.com/dp/B0B4N55FCV" target="_blank" rel="noopener">在亚马逊上看这款 →</a> · <a href="https://www.shopabunda.com/products/kalona-relaxation-indoor-fountain-exquisite-3-bowl-fountains-soothing-sound-tabletop-fountains-home-office-decor-with-a-small-plastic-pot-to-grow-the-plant-by-yourself-automatic-watering-22024" target="_blank" rel="noopener">五点来源镜像 →</a></p>
+    <div class="bullet-row"><div class="bullet-no">1</div><div class="bullet-body"><div class="bullet-head"><q>Elegant Waterfall Fountain Indoor Decor</q></div><div class="diag">三碗式瀑布设计，营造宁静氛围，客厅、办公室都适合</div><div class="count"><b>233 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:78%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">2</div><div class="bullet-body"><div class="bullet-head"><q>Self-Watering Pot for Plants</q></div><div class="diag">自带塑料花盆种小植物，自循环系统自动给植物供水</div><div class="count"><b>242 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:81%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">3</div><div class="bullet-body"><div class="bullet-head"><q>Durable Polyresin Craftsmanship</q></div><div class="diag">高质量聚树脂，轻便结实耐用，手工纹理显质感</div><div class="count"><b>239 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:80%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">4</div><div class="bullet-body"><div class="bullet-head"><q>Compact Tabletop Fountain with LED Light</q></div><div class="diag">约7x6x10英寸，桌面、床头、书架都放得下，LED灯光柔和</div><div class="count"><b>249 字符</b> <span class="tag good">合规</span><span class="bar near"><i style="width:83%"></i></span></div></div></div>
+<div class="bullet-row"><div class="bullet-no">5</div><div class="bullet-body"><div class="bullet-head"><q>Easy Setup for Instant Zen</q></div><div class="diag">无需工具，加水、插电即用</div><div class="count"><b>89 字符</b> <span class="tag good">合规</span><span class="bar "><i style="width:30%"></i></span></div></div></div>
+    <p class="small">备注：5条出自Kalona同款3层带花盆款22024的镜像页（shopabunda与noon两处一致）；22020本尊的镜像页（ubuy）未列五点；两款尺寸（7x6x10英寸）、自动浇水花盆、LED等参数一致，文案疑似共用，归属待以22020实物页复核；字数按shopabunda清晰文本统计。</p>
+  </details>
+</section>
+
+<section>
+  <h2>来源、口径与没核实到的部分</h2>
+  <ul class="src">
+    <li><strong>榜单：</strong>2026-11-23 Top 100 快照的前 50 名（ASIN 与品牌）。价格、评分、评论数来自 2026-11-14 的 Top 60 快照，能对上的有 32 款，其余 18 款的价格和评分未核实，表里留空。</li>
+    <li><strong>五点原文：</strong>亚马逊商品页直连返回 403，电脑浏览器打开显示 “Access restricted”（明确拒绝 AI 代理访问），所以 5 条全部来自公开镜像站（沃尔玛、加拿大站、各类比价与评测站）及搜索引擎收录的商品页片段。同一款有多个镜像时取能互相印证的版本，互相矛盾的在备注里标明。</li>
+    <li><strong>不是原文的东西没算进去：</strong>比价站自己生成的描述（如 desertcart 的 5 行描述、Ubuy 的 “What Stands Out”）不是亚马逊的五点，一律不计入；同款不同型号的五点也不混用。核对时发现 desertcart 的版本和亚马逊原文对不上，已全部排除。</li>
+    <li><strong>引用口径：</strong>本页只引用各条的标题头短语，每款引用词数控制在 50 词以内；完整原文请点商品链接或五点来源镜像查看。</li>
+    <li><strong>图片：</strong>32 款的主图用的是 11 月 14 日快照时存下的亚马逊 CDN 链接（热链），其余 18 款没有本地图，点商品链接可以看到。</li>
+    <li><strong>字数说明：</strong>字数按镜像页呈现的英文全文计（含标题头与标点）；个别镜像会丢掉标题头后面的冒号，字数按实际呈现文本计，已在备注里说明。</li>
+  </ul>
+</section>
+
+</section>
+
+
+<section id="part-mapping">
+  <h2 class="part-title">五点 × 附图：同一套卖点，讲两遍</h2>
+  <p>买家先看图、再读五点。图负责“看见”，五点负责“确认”。合在一起的规矩只有一条：<strong>同一卖点、同一组数字，两处说法必须一致</strong>。下面以 Ofyisof SJH-XJ-013 为例，通用款把产品名换掉就能用。</p>
+  <table>
+    <tr><th>五点</th><th>负责确认</th><th>对应的附图</th><th>图里要对上什么</th></tr>
+    <tr><td>第 1 条：购买理由</td><td>流水声助眠、减压</td><td>图 01 母版客厅、图 08 情绪收束</td><td>完整产品在真实客厅里，人物阅读场景，不夸张</td></tr>
+    <tr><td>第 2 条：尺寸与材质</td><td>多大、什么做的</td><td>图 05 桌面构图、图 04 细节</td><td>尺寸资料确认后才加箭头；石纹颗粒与竖向沟槽真实可见</td></tr>
+    <tr><td>第 3 条：差异点</td><td>水流、LED 灯光</td><td>图 02 三段水流特写、图 03 夜间暖光</td><td>三段落水路径真实；灯光位置与实物一致，不加灯珠光环</td></tr>
+    <tr><td>第 4 条：安装与护理</td><td>怎么装、怎么清洁</td><td>图 04 出水口细节（不单独成图）</td><td>出水口、容器数量与实物一致；清洁方法写进五点，不画进图里</td></tr>
+    <tr><td>第 5 条：盒内清单</td><td>到手有什么</td><td>不配图</td><td>图里不出现盒内没有的配件；清单以实际包装为准</td></tr>
+  </table>
+  <h3>一致性检查：上线前两边对一遍</h3>
+  <ol class="tight">
+    <li>同一卖点两处说法一致：图 02 讲三段水流，五点第 3 条就写三段水流，不写四段。</li>
+    <li>数字以说明书为准：尺寸、分贝、自动关机小时数，两处用同一个数。反例：Mindsight 在不同来源里自动关机一会儿写 8 小时、一会儿写 3 小时，这种不要学。</li>
+    <li>图里不出现五点没写的东西：没写的配件、没写的户外场景，不要画进去。</li>
+    <li>五点不写图里没有的东西：图里看不到的功能，五点也不要编。</li>
+    <li>功效宣称两处都不写：没有依据的健康、助眠、减压疗效，图和五点都不要碰。</li>
+  </ol>
+  <h3>工作流顺序</h3>
+  <p>先定五点（卖点与数字，以资料为准）→ 再按附图 Spec §6 的 8 张分工做图 → 最后用附图 Spec §8 的 QA 清单，把五点和附图逐项对一遍再交付。</p>
+</section>
+
+
+<section id="part-images">
+
+
+<header>
+  <div class="eyebrow">Ofyisof · 喷泉 Listing 视觉</div>
+  <h2 class="part-title">Ofyisof 喷泉系列视觉设计工艺 Spec V1.1</h2>
+  <p class="meta">适用：Amazon US 桌面喷泉 Listing 附图（不含白底主图）；可延伸至 A+，但需单独适配版式与尺寸。<br>
+  视觉母版：用户提供的 image(4).png，实际 1254 × 1254 px；产品参考为 SJH-XJ-013 多角度摄影图。<br>
+  风格名称：American Home Living（美国家庭自然生活风）；Warm Modern Natural 为参考母版的一个可选场景方向，不是全品牌固定色板。</p>
+</header>
+
+<section class="card warn">
+  <strong>先看状态与口径。</strong>
+  设计规范 V1.1，<strong>尚未作为本地 Skill 安装</strong>；字体为复刻选型，构图比例为观察提炼与建议规范；色值仅作场景示例，不是原图制作参数。目标是<strong>统一品牌设计语言，不统一所有图片的构图</strong>；优先产品真实性、可读性和场景可信度。本页由用户提供的文件 <code>Ofyisof_Fountain_Visual_Production_Spec_V1.1.md</code> 整理，未改动规范本身。母版图与产品摄影图在用户本地，本页暂未附图；未执行竞品调研或当前 Amazon 上传规则核验。
+</section>
+
+<section>
+  <h2>一、文案与排版</h2>
+  <p>原图逐字文案：H1 <q>Relaxing Tabletop Fountain</q>；H2 <q>Soothing Water Flow &amp; Warm LED Glow</q>。</p>
+  <table>
+    <tr><th>Token</th><th>规范</th></tr>
+    <tr><td>H1</td><td>Libre Baskerville Bold 700；备选 Georgia Bold；Title Case；2000px 画布 106–116px，长标题可降字号或换行</td></tr>
+    <tr><td>H2</td><td>Lato Regular 400；备选 Arial；54–60px；Title Case</td></tr>
+    <tr><td>Body</td><td>Lato Regular 400；36–44px</td></tr>
+    <tr><td>Feature label</td><td>Lato Semibold/Bold 600–700；42–52px</td></tr>
+    <tr><td>字色</td><td>按背景动态选择深炭灰、深棕、深蓝或暖白等高对比色；同 SKU 成套图片保持文字色角色一致，不强制固定 HEX</td></tr>
+    <tr><td>行距</td><td>H1 1.15；H2 1.25；正文 1.4（建议值）</td></tr>
+    <tr><td>标题布局</td><td>头图顶部居中；副标题两侧细线，线长约画布宽的 5%，线宽 2–3px（2000px 画布）</td></tr>
+    <tr><td>文案</td><td>每图一个主要消费者问题；H1 通常 3–6 个词，H2 约 6–12 个词；不用全大写长句、粗描边、夸张徽章</td></tr>
+  </table>
+  <p>优先无字场景图生成后，独立排版英文，禁止由图像模型任意更换字体。文字与背景建议达到普通文本 4.5:1、大字 3:1 的对比度作为设计检查参考，不代表平台认证。</p>
+</section>
+
+<section>
+  <h2>二、动态美式家居配色</h2>
+  <p>原则：使用真实美国家庭常见的墙面、家具、布艺和装饰搭配。统一的是色彩协调、信息层级、真实材质与品牌排版，而不是固定主色、固定 HEX 或强制 60:30:10 比例。母版的暖米白、胡桃木、暖金只是一种可选搭配。</p>
+  <table>
+    <tr><th>可选场景方向</th><th>背景基调</th><th>家具与软装</th><th>点缀色</th></tr>
+    <tr><td>Modern Neutral 现代中性</td><td>米白、浅灰、灰米色</td><td>浅橡木、灰色布艺</td><td>炭灰、绿植</td></tr>
+    <tr><td>Modern Farmhouse 现代农舍</td><td>奶油白、暖灰</td><td>自然木、亚麻、藤编</td><td>鼠尾草绿、黑铁</td></tr>
+    <tr><td>Traditional American 传统美式</td><td>象牙白、暖米色</td><td>胡桃木、深木、经典布艺</td><td>海军蓝、橄榄绿、砖红</td></tr>
+    <tr><td>Casual Coastal 休闲海岸</td><td>白、沙色、浅蓝灰</td><td>浅木、编织物、棉麻</td><td>雾蓝、海盐绿</td></tr>
+    <tr><td>Organic Modern 自然现代</td><td>石灰白、燕麦色、浅褐</td><td>原木、石材、天然织物</td><td>橄榄绿、陶土色</td></tr>
+    <tr><td>Evening Living 夜间家居</td><td>自然深棕、深灰、低明度墙面</td><td>木质桌面、暖色室内照明</td><td>真实产品灯光</td></tr>
+  </table>
+  <p class="small">以上为可选场景例子，不是流行度排名或限定色板；可使用其他与真实美国家居匹配的色系。参考：Benjamin Moore <a href="https://www.benjaminmoore.com/en-us/project-ideas-inspiration/design-style/modern-farmhouse-color-palette-ideas" target="_blank" rel="noopener">Modern Farmhouse</a>、<a href="https://www.benjaminmoore.com/en-us/project-ideas-inspiration/design-style/casual-coastal-color-palette-ideas" target="_blank" rel="noopener">Casual Coastal</a>、<a href="https://www.benjaminmoore.com/en-us/paint-colors/living-room" target="_blank" rel="noopener">Living Room Colors</a>；Sherwin-Williams <a href="https://www.sherwin-williams.com/homeowners/color/color-advice/what-color-suits-your-style" target="_blank" rel="noopener">Design Styles</a>。参考来源支持风格与配色示例，不证明全美家庭的使用比例。</p>
+  <h3>配色决策工艺</h3>
+  <ol class="tight">
+    <li>从真实产品照片提取主体色、纹理与真实灯光；不得改变产品颜色迎合背景。</li>
+    <li>按产品定位、使用场景、季节和卖点选择一个主家居方向，再为同 SKU 的 8 张图选用协调的背景、家具、点缀与文本色。允许日夜、节日、房间变化，但不能每张无理由切换视觉语言。</li>
+    <li>场景中的色彩来自真实可见物件（墙、布艺、家具、植物、装饰），不用硬套品牌色块；控制背景与产品的明度和色彩竞争，保持主体可辨识。</li>
+    <li>60:30:10 仅为可选构图参考，不设强制色彩比例；不强制金色、棕色、暖色温或任何单一色板。根据背景调整标题颜色并检查可读性。</li>
+    <li>每套图建立实际选色记录（主场景方向、背景色、家具/软装色、点缀色、文字色、选择理由）。HEX 仅在当套图片需要精确排版时记录，不写死为跨 SKU 全局常量。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>三、画布与构图</h2>
+  <ul class="tight">
+    <li>建议成品 <strong>2000 × 2000 px，1:1，sRGB</strong>；输出 JPG 或 PNG；上传前核实当前后台要求及槽位。本规范不代表官方 A+ 模块尺寸。</li>
+    <li>头图：顶部约 15% 放标题；四周文字安全边距约 5%；产品约占画布高度 65–75%，居中略偏下；符合场景的稳固家具表面为承载面。</li>
+    <li>场景图：产品与环境三分法或居中；细节图允许裁切主体以突出纹理或水流；礼品图按人物关系安排视觉中心；不同布局共享字体、协调色彩规则和间距。</li>
+    <li>道具不遮挡产品；禁止悬浮、错误阴影、夸张比例；尺寸未确认时不借家具或人物暗示精确尺寸。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>四、摄影与光影</h2>
+  <table>
+    <tr><th>项目</th><th>标准</th></tr>
+    <tr><td>主光</td><td>根据实际场景选择自然窗光或室内柔光；同一画面光源方向一致，不强制暖光或固定色温</td></tr>
+    <tr><td>LED</td><td>依据实物图固定位置及暖黄色表现；不增加灯珠、光环、光柱；不标称未实测色温</td></tr>
+    <tr><td>镜头</td><td>建议模拟 50–85mm 等效焦段，正常透视；非原图 EXIF 数据</td></tr>
+    <tr><td>景深</td><td>产品全体清晰，背景轻虚化，保持环境可辨识</td></tr>
+    <tr><td>阴影</td><td>产品底部自然接触阴影，桌面反射符合材质</td></tr>
+    <tr><td>场景</td><td>真实美国家庭的客厅、书房、玄关、阅读角等；家具、墙色与软装依场景动态选择；未经确认不展示户外使用</td></tr>
+    <tr><td>质感</td><td>保留灰色石纹颗粒与竖向沟槽，不磨皮、不变成陶瓷釉面或金属</td></tr>
+    <tr><td>水流</td><td>透明、自然、从顶罐经两级中间容器落到底盆，三段落水；不添加飞溅特效或改变出口</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>五、产品 DNA / 真实性硬约束</h2>
+  <p>SJH-XJ-013 实拍可见：<strong>四个容器</strong>（倾斜顶罐、右上接水碗、中间接水碗、底部大盆），<strong>三段落水</strong>；深灰弧形框架、右侧支撑、银灰条纹外观、石纹颗粒；中部与下方可见暖黄光点。固定造型与朝向应随参考视角保持一致。</p>
+  <p><span class="tag good">verified visually</span> 上述外观、可见水流与光点。</p>
+  <p><span class="tag warn">unknown</span> 准确长宽高、材料成分、功率、泵型号、噪声、线材和配件、供电方式、户外防水、使用说明。</p>
+  <p>未确认项目不得写成参数或生成内部结构。优先真实透明 PNG 合成、再做环境光与接触阴影匹配；若用生成模型重绘，必须与原始摄影图逐项比对，不能保证像素级保真。</p>
+  <p><strong>禁止虚构</strong>认证、评论、竞品缺陷、节能或健康疗效；LED 类型以产品资料复核为准。</p>
+</section>
+
+<section>
+  <h2>六、八张附图的内容分工（建议）</h2>
+  <div class="imggrid">
+    <div class="imgcard"><div class="no">01</div><h3>Relaxing Tabletop Fountain</h3><p>母版客厅，完整产品</p><p class="q">回答：这是什么？</p></div>
+    <div class="imgcard"><div class="no">02</div><h3>Cascading Water Flow</h3><p>三段水流特写，保持真实路径</p><p class="q">回答：水流如何表现？</p></div>
+    <div class="imgcard"><div class="no">03</div><h3>Warm LED Glow</h3><p>夜间暖光，真实发光位置</p><p class="q">回答：夜晚的氛围如何？</p></div>
+    <div class="imgcard"><div class="no">04</div><h3>Beauty in the Details</h3><p>纹理、沟槽、出水口细节</p><p class="q">回答：质感如何？</p></div>
+    <div class="imgcard"><div class="no">05</div><h3>Made for Tabletop Spaces</h3><p>桌面构图，尺寸资料确认后加入箭头</p><p class="q">回答：放在哪里、大小如何？</p></div>
+    <div class="imgcard"><div class="no">06</div><h3>Find Your Quiet Corner</h3><p>办公桌、客厅、阅读角组合</p><p class="q">回答：适合哪些场景？</p></div>
+    <div class="imgcard"><div class="no">07</div><h3>A Thoughtful Gift</h3><p>家人送礼、礼盒为道具</p><p class="q">回答：送礼是否合适？</p></div>
+    <div class="imgcard"><div class="no">08</div><h3>Make Room for Calm</h3><p>人物阅读与喷泉，情绪收束</p><p class="q">回答：能带来怎样的家居体验？</p></div>
+  </div>
+  <p>第 5 图在未取得尺寸时仅展示场景，不能标虚构英寸；第 8 图也可改为真实功能对比，但必须有可验证资料，不做无依据竞品打叉。</p>
+</section>
+
+<section>
+  <h2>七、Master Prompt（用于生成无字底图）</h2>
+  <p>在浏览器里打开本页使用复制按钮。变量用花括号标出，按当张图替换；生成的是无字底图，文字后期独立排版。</p>
+  <pre><code id="masterPrompt">Create a premium Amazon US secondary listing lifestyle image for Ofyisof, following the American Home Living visual system. Use the uploaded original product photographs as the sole authoritative reference for the product. Preserve its exact silhouette, proportions, structure, ribbed vessels, speckled stone-look surface, charcoal-gray color, water outlets, visible light positions and fixed components. Do not redesign or recolor the product.
+
+Scene: {SCENE}. Composition: {LAYOUT}. Primary visual focus: {FEATURE}. Use a credible American residential interior with {DECOR_STYLE} and {SCENE_PALETTE}, selected to complement the true product appearance. Derive colors from plausible walls, furnishings, textiles and decor. Do not enforce a universal beige, brown or gold palette or fixed color ratios. Keep this SKU’s images visually coordinated while adapting day, evening and room colors to each setting. Use soft natural window light or believable indoor lighting, realistic contact shadows, natural perspective, refined depth of field, and physically plausible cascading water. Preserve the appearance of the original warm light. The product must remain sharp and credible in scale. Maintain clean negative space for independently typeset text.
+
+Square 1:1 composition, premium editorial home decor photography, restrained styling, photorealistic texture. No text, no logos, no labels, no invented product dimensions, no additional lights, no fabricated accessories, no unsupported outdoor use, no exaggerated water splashes, no distorted product structure, no unsupported performance or health claims.</code></pre>
+  <button class="btn" id="copyPrompt">复制 Master Prompt</button>
+  <p>后期独立排版：H1={HEADLINE}, H2={SUBHEADLINE}, Font=Libre Baskerville Bold + Lato Regular, Color={CONTRAST_TEXT_COLOR}（按场景与当套色板选择）。最终输出 2000×2000 px 建议尺寸，逐张检查实际像素与色彩空间。</p>
+</section>
+
+<section>
+  <h2>八、生产 SOP 与验收</h2>
+  <ol class="tight">
+    <li>读取真实透明产品素材和规格表，建立 SKU DNA；标记 verified / unknown / conflict。</li>
+    <li>决定附图的消费者问题和文案；所有客观卖点均对应资料。</li>
+    <li>使用统一 Master Prompt 生成无字背景，变量替换场景、构图、卖点、家居风格和当套色板。</li>
+    <li>植入真实产品抠图或进行参考图重绘，并校验外观；匹配环境光、落地阴影及尺度。</li>
+    <li>独立文字排版，统一字体文件、字重、文字色角色与安全区，实际色值按背景动态选择。</li>
+    <li>导出 8 张独立方图；不将低分辨率八宫格裁切充当正式成品。</li>
+    <li>QA：产品造型、容器数量、三段水流、发光位置、颜色、文字拼写、字体、可读性、尺度、场景真实性、分辨率、功能证据；任一真实性问题阻断交付。</li>
+    <li>命名建议：Ofyisof_{SKU}_{01-08}_{topic}_v01.jpg；保留源图、文案与 Spec 版本。</li>
+  </ol>
+  <h3>交付前 QA 自查</h3>
+  <div class="progress"><i id="qaBar"></i></div>
+  <p class="small" id="qaText">0 / 12 项已确认</p>
+  <div id="qaList">
+    <label class="check"><input type="checkbox" class="chk"><span>产品造型与实拍一致，没有重绘走样</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>容器数量是 4 个，三段落水路径正确</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>发光位置与实物一致，没有多加灯珠、光环、光柱</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>颜色没有为了配背景而改产品本身的颜色</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>文字拼写无误，字体是 Libre Baskerville Bold + Lato Regular</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>文字与背景对比度够（普通文本 4.5:1，大字 3:1 参考值）</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>尺度可信，没有悬浮、错误阴影、夸张比例</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>场景是真实美国家居，没有未经确认的户外使用</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>分辨率与色彩空间是 2000×2000 px、sRGB</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>所有客观卖点都有资料对应，没有虚构参数</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>没有虚构认证、评论、竞品缺陷、节能或健康疗效</span></label>
+    <label class="check"><input type="checkbox" class="chk"><span>文件按 Ofyisof_{SKU}_{01-08}_{topic}_v01.jpg 命名，源图与文案已保留</span></label>
+  </div>
+</section>
+
+<section>
+  <h2>九、固定项与可变项</h2>
+  <div class="cols">
+    <div class="card">
+      <h3 style="margin-top:0">固定</h3>
+      <p>品牌风格、字体配对、动态配色决策规则、标题层级、摄影质感、留白规则、产品真实性、QA。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">可变</h3>
+      <p>每 SKU 的产品、场景、家居风格、实际色板、文案、构图、日夜光线、细节位置、经过确认的参数。统一风格不是统一模板位置。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>来源与口径</h2>
+  <ul class="src">
+    <li><strong>规范来源：</strong>用户提供的文件 <code>Ofyisof_Fountain_Visual_Production_Spec_V1.1.md</code>，本页为整理版，未改动规范内容。V1.1 在母版与产品摄影图基础上整理，增加了美国家居配色参考来源。</li>
+    <li><strong>图片缺口：</strong>视觉母版 image(4).png（1254 × 1254 px）与 SJH-XJ-013 多角度摄影图在用户本地，本页没有附图；拿到图后可按 §6 的 8 张分工补上。</li>
+    <li><strong>未核实：</strong>未执行竞品调研或当前 Amazon 上传规则核验；上传前请核实后台对附图尺寸与槽位的要求。本规范不代表官方 A+ 模块尺寸。</li>
+    <li><strong>相关研究：</strong><a href="../市场与竞品/fountain-five-bullet-points.html">五点描述怎么写：拿 Best Seller 原文拆给你看 →</a> · <a href="../市场与竞品/fountain-five-bullet-top50.html">Top 50 五点全表 →</a></li>
+  </ul>
+</section>
+
+</section>
+
+<section>
+  <h2>附录：分册单页</h2>
+  <ul class="src">
+    <li><a href="fountain-five-bullet-points.html">五点描述怎么写：拿 Best Seller 原文拆给你看</a>（单页，带计数器与自查清单）</li>
+    <li><a href="fountain-five-bullet-top50.html">桌面喷泉 Top 50 五点描述全表</a>（单页，162/250 条）</li>
+    <li><a href="../Listing与视觉/ofyisof-fountain-visual-production-spec.html">Ofyisof 喷泉系列视觉设计工艺 Spec V1.1</a>（单页，带 Master Prompt 复制与 QA 清单）</li>
+  </ul>
+  <p class="small">口径：价格、评分、评论数以各分册标注的快照日期为准；五点原文只引用标题头短语，完整原文请点商品链接查看；附图规范整理自用户提供的文件，未改动规范内容，母版图与产品摄影图待补。</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+var templates = {
+    t1: "Relaxing water sounds: three tiers cascade in a soft, steady flow that masks background noise; set it on a desk or nightstand for focus, reading, or winding down",
+    t2: "Compact tabletop size: measures 8.5 in wide, 7 in deep, and 11 in tall; fits a desk, shelf, or nightstand without crowding the surface",
+    t3: "Quiet submersible pump: the built-in pump circulates water with a low hum; plug it in, add water to the fill line, and flip the switch to start",
+    t4: "Durable resin build: molded polyresin with a stone-like finish and natural river rocks; wipe the basin clean with a soft cloth and fresh water",
+    t5: "What is in the box: one three-tier tabletop fountain, one set of river rocks, one submersible pump, one power adapter, and one quick-start guide"
+  };
+  function copyText(text, btn){
+    function done(){ var old = btn.textContent; btn.textContent = "已复制"; setTimeout(function(){ btn.textContent = old; }, 1200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){ copyText(templates[btn.getAttribute("data-copy")], btn); });
+  });
+  function verdict(n){
+    if (n === 0) return "0 字符";
+    if (n <= 10) return n + " 字符 · 太短（需多于 10）";
+    if (n <= 200) return n + " 字符 · 合格";
+    if (n <= 254) return n + " 字符 · 合格，但偏长";
+    return n + " 字符 · 超标（需少于 255）";
+  }
+  function updateCounter(){
+    var total = 0, ok = 0;
+    for (var i = 1; i <= 5; i++) {
+      var ta = document.getElementById("b" + i);
+      if (!ta) continue;
+      var n = ta.value.length;
+      total += n;
+      var el = document.getElementById("c" + i);
+      el.textContent = verdict(n);
+      el.className = (n > 254) ? "over-txt" : (n > 10 ? "ok-txt" : "");
+      if (n > 10 && n < 255) ok++;
+    }
+    document.getElementById("totalLine").textContent = "合计 " + total + " 字符 · " + ok + " / 5 条合格";
+  }
+  for (var i = 1; i <= 5; i++) {
+    var ta = document.getElementById("b" + i);
+    if (ta) ta.addEventListener("input", updateCounter);
+  }
+  var fillBtn = document.getElementById("fillTemplate");
+  if (fillBtn) fillBtn.addEventListener("click", function(){
+    for (var i = 1; i <= 5; i++) { document.getElementById("b" + i).value = templates["t" + i]; }
+    updateCounter();
+    document.getElementById("counterGrid").scrollIntoView({behavior: "smooth"});
+  });
+  var clearBtn = document.getElementById("clearAll");
+  if (clearBtn) clearBtn.addEventListener("click", function(){
+    for (var i = 1; i <= 5; i++) { document.getElementById("b" + i).value = ""; }
+    updateCounter();
+  });
+  function bindChecklist(listId, barId, textId){
+    var list = document.getElementById(listId);
+    if (!list) return;
+    var boxes = list.querySelectorAll(".chk");
+    function update(){
+      var done = 0;
+      boxes.forEach(function(b){ if (b.checked) done++; });
+      document.getElementById(barId).style.width = (done / boxes.length * 100) + "%";
+      document.getElementById(textId).textContent = done + " / " + boxes.length + " 项已确认";
+    }
+    boxes.forEach(function(b){ b.addEventListener("change", update); });
+    update();
+  }
+  bindChecklist("checklist", "checkBar", "checkText");
+  bindChecklist("qaList", "qaBar", "qaText");
+  var copyBtn = document.getElementById("copyPrompt");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    copyText(document.getElementById("masterPrompt").textContent, copyBtn);
+  });
+  var q = document.getElementById("q");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("details.prod"));
+  var line = document.getElementById("shownLine");
+  var filter = "all";
+  function applyFilter(){
+    if (!q) return;
+    var needle = q.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var okFilter = (filter === "all" || c.getAttribute("data-status") === filter);
+      var okQ = (!needle || c.getAttribute("data-search").toLowerCase().indexOf(needle) !== -1);
+      var show = okFilter && okQ;
+      c.style.display = show ? "" : "none";
+      if (show) shown++;
+    });
+    line.textContent = "显示 " + shown + " / 50 款";
+  }
+  if (q) {
+    q.addEventListener("input", applyFilter);
+    document.querySelectorAll("[data-filter]").forEach(function(b){
+      b.addEventListener("click", function(){
+        filter = b.getAttribute("data-filter");
+        document.querySelectorAll("[data-filter]").forEach(function(x){ x.className = "btn ghost"; });
+        b.className = "btn active";
+        applyFilter();
+      });
+    });
+    applyFilter();
+  }
+  updateCounter();
+})();
+</script>
+
+</body>
+</html>

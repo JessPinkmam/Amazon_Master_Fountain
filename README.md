@@ -6,15 +6,20 @@
 
 | # | 报告 | 目录 |
 |---|------|------|
-| 1 | 亚马逊桌面喷泉五点描述怎么写：拿 Best Seller 原文拆给你看 | [喷泉/市场与竞品/fountain-five-bullet-points.html](喷泉/市场与竞品/fountain-five-bullet-points.html) |
-| 2 | 桌面喷泉 Top 50 五点描述全表：标题、链接与逐条字数 | [喷泉/市场与竞品/fountain-five-bullet-top50.html](喷泉/市场与竞品/fountain-five-bullet-top50.html) |
+| 1 | 五点 + 附图 Listing 全案：桌面喷泉 Bullet Points 与附图视觉 | [喷泉/市场与竞品/fountain-listing-bullets-and-images.html](喷泉/市场与竞品/fountain-listing-bullets-and-images.html) |
+
+附录（分册单页，内容与全案一致）：
+
+- 亚马逊桌面喷泉五点描述怎么写：拿 Best Seller 原文拆给你看 — [喷泉/市场与竞品/fountain-five-bullet-points.html](喷泉/市场与竞品/fountain-five-bullet-points.html)
+- 桌面喷泉 Top 50 五点描述全表：标题、链接与逐条字数 — [喷泉/市场与竞品/fountain-five-bullet-top50.html](喷泉/市场与竞品/fountain-five-bullet-top50.html)
+- Ofyisof 喷泉系列视觉设计工艺 Spec V1.1 — [喷泉/Listing与视觉/ofyisof-fountain-visual-production-spec.html](喷泉/Listing与视觉/ofyisof-fountain-visual-production-spec.html)
 
 ## 在线看
 
-GitHub Pages（需在仓库 Settings → Pages 里打开，从 `main` 分支部署后生效）：
+GitHub Pages（已启用，从 `main` 分支部署）：
 
 - 首页：https://jesspinkmam.github.io/Amazon_Master_Fountain/
-- 五点描述指南：https://jesspinkmam.github.io/Amazon_Master_Fountain/喷泉/市场与竞品/fountain-five-bullet-points.html
+- 五点 + 附图 Listing 全案：https://jesspinkmam.github.io/Amazon_Master_Fountain/喷泉/市场与竞品/fountain-listing-bullets-and-images.html
 
 ## 口径
 
