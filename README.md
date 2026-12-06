@@ -10,7 +10,7 @@
 |---|------|------|
 | 1 | 五点 + 附图 + A+ Listing 全案 | [喷泉/市场与竞品/fountain-listing-bullets-and-images.html](喷泉/市场与竞品/fountain-listing-bullets-and-images.html) |
 
-一页里五段：一、五点怎么写；二、Top 50 全表（162/250 条）；三、五点 × 附图；四、Ofyisof 附图 Spec V1.1；五、A+ 与媒体（Top 100 素材库整理）。
+一页里六段：一、五点怎么写；二、Top 50 全表（162/250 条）；三、五点 × 附图；四、Ofyisof 附图 Spec V1.1；五、A+ 与媒体（Top 100 素材库整理）；六、Top 10 共性分析（标题、五点、主图、附图与 A+；视频未分析）。
 
 ## 在线看
 
